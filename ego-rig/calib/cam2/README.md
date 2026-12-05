@@ -36,3 +36,9 @@ Kịch bản động tác + thời gian: `calib/KICH_BAN_GHI.md`. Trang xem: htt
   **timeshift_cam_imu = +1,61 ms** (t_imu = t_cam + shift; ≈ trễ bộ lọc IMU). Chiếu lại TB 0,42 / 0,40 px,
   gyro TB 0,0048 rad/s, acc TB 0,056 m/s². IMU so với cam0 (T_ic): x +27,3 mm, y −0,9 mm, z −30,4 mm;
   IMU lật 180° quanh trục y của camera (+ lệch ~2°). Lần chạy lỗi (lag 0, timeshift −31,7 ms): `kalibr_lag0/`, KHÔNG dùng.
+
+## Trên box
+
+Đăng ký trong `calib/boards.txt` → gói cài box mang theo → `/opt/ego-rig/calib/4250305539333108/` (đã có trên ego-02,
+2026-12-05). Recorder tự chép vào `<phiên>/calib/` khi Pico 4250305539333108 cắm. Thêm/sửa hiệu chỉnh: sửa
+`boards.txt` → `make_bundle.sh` → chép gói lên box → `bash armbian/install_recorder.sh`.

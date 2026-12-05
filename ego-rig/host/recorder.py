@@ -14,8 +14,10 @@ Mỗi phiên (hoặc mỗi đoạn) là 1 thư mục:
   frames.csv       idx, v4l2_seq, v4l2_ts_us, host_us, offset, size      (thời gian: CLOCK_MONOTONIC, µs)
   pico.bin         byte thô từ Pico (gói nhị phân, xem docs/protocol.md)
   pico_reads.csv   host_us, byte_offset, n   (mỗi lần đọc serial → ánh xạ đồng hồ Pico ↔ host)
-  strobe.csv, imu.csv, status.csv, pico_log.txt   giải mã sau khi dừng
-  meta.json        tham số, định dạng thật của camera, HELLO của Pico, thống kê
+  strobe.csv, imu.csv, status.csv, pico_log.txt   giải mã SAU, khi cần (align.py/export_kalibr.py tự gọi
+                   ensure_decoded; hoặc recorder.py --recover <đoạn>). Không giải mã trên box lúc ghi (2026-12-05).
+  meta.json        tham số, định dạng thật của camera, HELLO của Pico, thống kê, "calib" (hiệu chỉnh đã gắn)
+  calib/           hiệu chỉnh Kalibr của bộ rig theo board_id Pico (chép từ CALIB_DIR/<board_id>/, xem calib/boards.txt)
 Chia đoạn: camera không đóng -> khung cuối đoạn trước và khung đầu đoạn sau liền nhau (không mất/không trùng khung).
 Dữ liệu Pico 2 đoạn liền kề CHỒNG ~1 s (OVERLAP_S) để khung sát ranh giới vẫn ghép STROBE; khi nối đoạn, bỏ gói IMU/STROBE
 trùng theo seq.
@@ -77,6 +79,28 @@ def _bg_fsync(files):
 # Cho trang xem trực tiếp (live_view.py), cùng tiến trình: chỉ gán tham chiếu, không chép -> không làm chậm ghi.
 #   LIVE["f"] = (jpeg, v4l2_seq, host_us, sdir) khung mới nhất; LIVE["stats"] = thống kê ~2 s/lần (None = không ghi)
 LIVE = {"f": None, "stats": None}
+
+# Nhịp tim cho watchdog (2026-12-05, armbian/ego-watchdog-test): lúc đang ghi có file HB_DIR/recording; HB_DIR/alive
+# chứa /proc/uptime (giây, đơn điệu — không dính đồng hồ box nhảy giờ) lần cuối CÓ KHUNG MỚI. Watchdog thấy đang ghi mà
+# alive cũ > 120 s -> khởi động lại box. Không ghi (dừng/chờ camera) -> không có file recording -> không khởi động lại.
+HB_DIR = "/run/ego-recorder"
+
+
+def _heartbeat(name, clear=False):
+    try:
+        p = os.path.join(HB_DIR, name)
+        if clear:
+            if os.path.exists(p):
+                os.remove(p)
+            return
+        os.makedirs(HB_DIR, exist_ok=True)
+        with open("/proc/uptime") as f:
+            up = f.read().split()[0]
+        with open(p + ".tmp", "w") as f:
+            f.write(up + "\n")
+        os.replace(p + ".tmp", p)
+    except OSError:
+        pass   # PC/Windows hoặc không có quyền: bỏ qua
 
 OVERLAP_S = 1.0   # dữ liệu Pico của 2 đoạn liền nhau chồng lên nhau ~1 s (để khung sát ranh giới vẫn ghép được STROBE)
 
@@ -254,42 +278,98 @@ class PicoThread(threading.Thread):
             self.s.close()
 
 
+# (2026-12-05) KHÔNG giải mã pico.bin lúc chuyển đoạn/dừng: giải mã chiếm 100 % 1 nhân ~1–2 phút mỗi đoạn 10 phút trên
+# box -> dòng điện tăng vọt, box nguồn yếu bị sụt áp và khởi động lại đúng lúc chuyển đoạn. Dữ liệu gốc (pico.bin +
+# pico_reads.csv) đủ để giải mã sau: align.py / export_kalibr.py gọi ensure_decoded(); hoặc recorder.py --recover.
+# Đặt EGO_DECODE_AT_STOP=1 để giải mã ngay như trước (vd. trên PC).
+DECODE_AT_STOP = os.environ.get("EGO_DECODE_AT_STOP", "0") == "1"
+
+
+def ensure_decoded(sdir, log=print):
+    """Có pico.bin mà chưa có strobe.csv (đoạn ghi với giải mã hoãn) -> giải mã ngay, cập nhật meta.json."""
+    if os.path.exists(os.path.join(sdir, "strobe.csv")) or not os.path.exists(os.path.join(sdir, "pico.bin")):
+        return None
+    log(f"Giải mã pico.bin của {sdir} ...")
+    r = decode_session(sdir)
+    mp = os.path.join(sdir, "meta.json")
+    try:
+        meta = json.load(open(mp, encoding="utf-8"))
+        meta["pico_decoded"] = r
+        write_meta(sdir, meta)
+    except (OSError, ValueError):
+        pass
+    return r
+
+
 def decode_session(sdir):
     """Giải mã pico.bin → strobe.csv / imu.csv / status.csv / pico_log.txt, gắn host_us của lần đọc chứa gói."""
-    reads = []
-    with open(os.path.join(sdir, "pico_reads.csv")) as f:
-        r = csv.reader(f)
-        next(r)
-        reads = [(int(a), int(b), int(c)) for a, b, c in r]
-    data = open(os.path.join(sdir, "pico.bin"), "rb").read()
-    p = Parser()
-    out = {"strobe": [], "imu": [], "status": [], "log": []}
-    for host, off, n in reads:
-        for k in p.feed(data[off:off + n]):
-            if isinstance(k, Strobe):
-                out["strobe"].append([k.seq, k.t_rise, k.t_fall, k.t_mid, host])
-            elif isinstance(k, Imu):
-                out["imu"].append([k.seq, k.t, *k.acc, *k.gyr, k.temp, host])
-            elif isinstance(k, Status):
-                out["status"].append([k.t_us, k.strobe_n, k.imu_n, k.queue_drop, k.strobe_short, int(k.imu_present),
-                                      host])
-            elif isinstance(k, (Log, Hello)):
-                out["log"].append(f"{host} {k}")
+    # (2026-12-05) Đọc/ghi TUẦN TỰ, không gom list: đoạn 10 phút có ~240k gói IMU + ~600k lần đọc -> gom list tốn hàng
+    # trăm MB, chạy song song lúc đang ghi trên box 1,8 GB không swap (nghi gây treo box).
     heads = {"strobe": ["seq", "t_rise_us", "t_fall_us", "t_mid_us", "host_rx_us"],
              "imu": ["seq", "t_us", "ax", "ay", "az", "gx", "gy", "gz", "temp", "host_rx_us"],
              "status": ["t_us", "strobe_n", "imu_n", "queue_drop", "strobe_short", "imu_present", "host_rx_us"]}
-    for name, h in heads.items():
-        with open(os.path.join(sdir, f"{name}.csv"), "w", newline="") as f:
-            w = csv.writer(f)
-            w.writerow(h)
-            w.writerows(out[name])
-    with open(os.path.join(sdir, "pico_log.txt"), "w", encoding="utf-8") as f:
-        f.write("\n".join(out["log"]) + "\n")
-    return {k: len(v) for k, v in out.items()} | {"crc_errors": p.crc_errors, "junk_bytes": p.junk_bytes}
+    files = {k: open(os.path.join(sdir, f"{k}.csv"), "w", newline="") for k in heads}
+    ws = {k: csv.writer(f) for k, f in files.items()}
+    for k, h in heads.items():
+        ws[k].writerow(h)
+    cnt = {"strobe": 0, "imu": 0, "status": 0, "log": 0}
+    p = Parser()
+    try:
+        with open(os.path.join(sdir, "pico_reads.csv")) as fr, open(os.path.join(sdir, "pico.bin"), "rb") as fb, \
+                open(os.path.join(sdir, "pico_log.txt"), "w", encoding="utf-8") as fl:
+            r = csv.reader(fr)
+            next(r)
+            pos = 0
+            for row in r:
+                if len(row) != 3 or not all(x.isdigit() for x in row):
+                    break                                # dòng cuối bị cắt dở (mất điện/treo lúc đang ghi)
+                host, off, n = int(row[0]), int(row[1]), int(row[2])
+                if off != pos:
+                    fb.seek(off)
+                chunk = fb.read(n)
+                pos = off + len(chunk)
+                for k in p.feed(chunk):
+                    if isinstance(k, Strobe):
+                        ws["strobe"].writerow([k.seq, k.t_rise, k.t_fall, k.t_mid, host]); cnt["strobe"] += 1
+                    elif isinstance(k, Imu):
+                        ws["imu"].writerow([k.seq, k.t, *k.acc, *k.gyr, k.temp, host]); cnt["imu"] += 1
+                    elif isinstance(k, Status):
+                        ws["status"].writerow([k.t_us, k.strobe_n, k.imu_n, k.queue_drop, k.strobe_short,
+                                               int(k.imu_present), host]); cnt["status"] += 1
+                    elif isinstance(k, (Log, Hello)):
+                        fl.write(f"{host} {k}\n"); cnt["log"] += 1
+    finally:
+        for f in files.values():
+            f.close()
+    return cnt | {"crc_errors": p.crc_errors, "junk_bytes": p.junk_bytes}
 
 
 def free_gb(path):
     return shutil.disk_usage(path).free / 1e9
+
+
+CALIB_DIR = os.environ.get("EGO_CALIB_DIR", "/opt/ego-rig/calib")
+
+
+def attach_calib(sdir, board_id, calib_dir=None):
+    """Chép hiệu chỉnh của bộ rig (CALIB_DIR/<board_id>/: camchain.yaml, camchain-imucam.yaml, INFO.txt) vào
+    <sdir>/calib/. Trả dict ghi vào meta.json["calib"]; status: ok | missing (chưa hiệu chỉnh bộ này) | no_pico."""
+    calib_dir = calib_dir or CALIB_DIR
+    if not board_id:
+        return {"status": "no_pico"}
+    src = os.path.join(calib_dir, str(board_id).lower())
+    if not os.path.isdir(src):
+        return {"status": "missing", "board_id": board_id, "searched": src}
+    dst = os.path.join(sdir, "calib")
+    os.makedirs(dst, exist_ok=True)
+    files = sorted(f for f in os.listdir(src) if os.path.isfile(os.path.join(src, f)))
+    for f in files:
+        shutil.copy2(os.path.join(src, f), os.path.join(dst, f))
+    info = ""
+    if "INFO.txt" in files:
+        with open(os.path.join(src, "INFO.txt"), encoding="utf-8") as fh:
+            info = fh.read().strip()
+    return {"status": "ok", "board_id": board_id, "from": src, "files": files, "info": info}
 
 
 def write_meta(sdir, meta):
@@ -328,11 +408,20 @@ def _finalize(sdir, meta, cam, pico, reason, log, wait_s=15.0):
     meta["errors"] = {"camera": cam.err, "pico": pico.err if pico else None}
     if pico:
         meta["pico_hello"] = vars(pico.hello) if pico.hello else None
-        meta["pico_overlap_s"] = OVERLAP_S
         try:
-            meta["pico_decoded"] = decode_session(sdir)
-        except Exception as e:  # noqa: BLE001
-            meta["pico_decoded"] = {"error": repr(e)}
+            meta["calib"] = attach_calib(sdir, pico.hello.board_id if pico.hello else None)
+        except OSError as e:
+            meta["calib"] = {"status": "error", "error": repr(e)}
+        if meta["calib"]["status"] != "ok":
+            log(f"CHÚ Ý hiệu chỉnh: {meta['calib']}")
+        meta["pico_overlap_s"] = OVERLAP_S
+        if DECODE_AT_STOP:
+            try:
+                meta["pico_decoded"] = decode_session(sdir)
+            except Exception as e:  # noqa: BLE001
+                meta["pico_decoded"] = {"error": repr(e)}
+        else:
+            meta["pico_decoded"] = "deferred"   # giải mã sau (ensure_decoded) — xem DECODE_AT_STOP
     meta["status"] = "done"
     try:
         write_meta(sdir, meta)
@@ -385,6 +474,8 @@ def record(sdir, video, size, fps, pico_port=None, duration=0, stopping=None, mi
     write_meta(sdir, meta)
     cam = CamThread(cap, sdir)
     cam.start()
+    _heartbeat("alive")
+    _heartbeat("recording")
     log(f"Ghi vào {sdir}  camera {cap.width}x{cap.height} {cap.pixfmt} @ {cap.fps:g} fps"
         + ("" if pico else "  (KHÔNG có Pico)") + (f", đoạn {segment_s:g} s nối liền" if segment_s else ""))
 
@@ -416,6 +507,8 @@ def record(sdir, video, size, fps, pico_port=None, duration=0, stopping=None, mi
         LIVE["stats"] = {"t_rec_s": now - t0, "fps": fr, "mbps": mbps, "frames": cam.n, "seq_gaps": cam.seq_gaps,
                          "pico": bool(pico), "strobe_hz": srate if pico else None,
                          "imu_n": pico.n_imu if pico else None, "seg": cur}
+        if cam.n > last[1]:
+            _heartbeat("alive")
         last = (now, cam.n, cam.bytes, pico.n_strobe if pico else 0)
         if cam.err or (fr == 0 and now - t0 > 5):
             reason = "camera_error"
@@ -462,6 +555,7 @@ def record(sdir, video, size, fps, pico_port=None, duration=0, stopping=None, mi
                 pico.sync = True
 
     LIVE["stats"] = None
+    _heartbeat("recording", clear=True)
     cam.stop = True
     cam.join(3)
     cap.close()
@@ -474,15 +568,19 @@ def record(sdir, video, size, fps, pico_port=None, duration=0, stopping=None, mi
     return reason
 
 
-def recover(sdir):
-    """Phiên bị mất điện giữa chừng (meta.json status=recording): giải mã lại pico.bin, đánh dấu recovered."""
+def recover(sdir, decode=False):
+    """Phiên bị mất điện giữa chừng (meta.json status=recording): đếm khung, đánh dấu recovered (nhanh, vài giây).
+    decode=True: giải mã luôn pico.bin (nặng — autorec KHÔNG làm, để ghi được ngay khi khởi động)."""
     mp = os.path.join(sdir, "meta.json")
-    meta = json.load(open(mp, encoding="utf-8")) if os.path.exists(mp) else {"session": sdir}
+    try:
+        meta = json.load(open(mp, encoding="utf-8"))
+    except (OSError, ValueError):
+        meta = {"session": sdir}
     if os.path.exists(os.path.join(sdir, "frames.csv")):
         with open(os.path.join(sdir, "frames.csv")) as f:
             meta["frames"] = max(0, sum(1 for _ in f) - 1)
     if os.path.exists(os.path.join(sdir, "pico.bin")):
-        meta["pico_decoded"] = decode_session(sdir)
+        meta["pico_decoded"] = decode_session(sdir) if decode else "deferred"
     meta["status"] = "recovered"
     write_meta(sdir, meta)
     return meta
@@ -504,7 +602,7 @@ def main():
     ap.add_argument("--recover", metavar="SESSION_DIR", help="giải mã lại phiên bị mất điện giữa chừng rồi thoát")
     a = ap.parse_args()
     if a.recover:
-        print(recover(a.recover).get("pico_decoded"))
+        print(recover(a.recover, decode=True).get("pico_decoded"))
         return
 
     disable_autosuspend()

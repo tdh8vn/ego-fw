@@ -393,6 +393,7 @@ def main():
                             extra_meta=extra, log=log, segment_s=seg_s, next_sdir=seg_dir,
                             on_tick=st.tick, switch=switch)
         except Exception as e:  # noqa: BLE001
+            recorder._heartbeat("recording", clear=True)   # record() lỗi giữa chừng: không để watchdog tưởng đang ghi
             log(f"Không mở được thiết bị: {e!r} -> thử lại sau 3 s")
             state["state"] = f"không mở được camera/Pico: {e!r}"
             if os.path.isdir(sdir) and set(os.listdir(sdir)) <= {"meta.json"}:

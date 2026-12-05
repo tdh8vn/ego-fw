@@ -23,6 +23,17 @@ import sys
 import numpy as np
 
 
+def ensure_decoded(sdir):
+    """Đoạn ghi với giải mã hoãn (box không giải mã lúc ghi, 2026-12-05): giải mã pico.bin trước khi dùng."""
+    if os.path.exists(os.path.join(sdir, "strobe.csv")):
+        return
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import recorder  # noqa: E402  (cần pyserial)
+    r = recorder.ensure_decoded(sdir)
+    if r:
+        print(f"Đã giải mã pico.bin: {r}")
+
+
 def load(path):
     with open(path) as f:
         r = csv.reader(f)
@@ -74,6 +85,7 @@ def default_frame_lag(sdir):
 
 
 def main(sdir, frame_lag=None):
+    ensure_decoded(sdir)
     if frame_lag is None:
         frame_lag = default_frame_lag(sdir)
     _, fr = load(os.path.join(sdir, "frames.csv"))          # idx seq ts host off size

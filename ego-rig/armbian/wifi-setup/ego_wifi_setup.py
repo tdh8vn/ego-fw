@@ -14,6 +14,12 @@ Hai chế độ:
   - một interface (AP_IFACE == STA_IFACE hoặc AP_IFACE không tồn tại): quét trước rồi mới phát AP;
     khi kết nối phải tắt AP, nếu thất bại thì bật lại.
 
+Chế độ hotspot LUÔN BẬT (AP_ALWAYS=1, ví dụ SSID EgoRig-01): hotspot bật ngay lúc khởi động và không bao giờ
+tắt (cần AP_IFACE riêng). STA_IFACE bị NGẮT khỏi wifi nhà trong lúc đó: 05/12 box sập ~1 phút sau khi chạy
+AP kênh 6 song song STA kênh 7 trên cùng chip RTL8189. SSH qua dây mạng; muốn dùng wifi nhà: AP_ALWAYS=0. Điện thoại quét QR wifi (host/box_qr.py)
+-> captive portal đưa về CAPTIVE_URL (trang xem camera http://10.42.0.1:8080/). Trang cấu hình wifi vẫn ở
+http://AP_IP/.
+
 Chỉ dùng thư viện chuẩn Python. Cần: NetworkManager (nmcli), hostapd, dnsmasq-base, iproute2.
 """
 import argparse
@@ -30,7 +36,7 @@ import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 CONF_PATH = "/etc/ego-wifi-setup.conf"
 RUN_DIR = "/run/ego-wifi-setup"
 DEFAULTS = {
@@ -46,6 +52,8 @@ DEFAULTS = {
     "PORT": "80",
     "CAPTIVE_DNS_IP": "203.0.113.1",  # IP công cộng giả (TEST-NET-3) trả cho mọi truy vấn DNS
     "DEBUG": "0",            # 1 -> log truy vấn DNS/DHCP và từng request HTTP vào journal
+    "AP_ALWAYS": "0",        # 1 -> hotspot luôn bật (cần AP_IFACE riêng), không tắt khi đã vào wifi nhà
+    "CAPTIVE_URL": "",       # rỗng -> captive portal mở trang cấu hình; vd http://10.42.0.1:8080/ -> trang xem
 }
 
 
@@ -249,6 +257,9 @@ class Hotspot:
             log("Hotspot TẮT")
         self.up = False
 
+    def alive(self):
+        return self.up and all(p.poll() is None for p in self.procs)
+
     def has_clients(self):
         r = run(["iw", "dev", self.ap, "station", "dump"], 5)
         return "Station" in r.stdout
@@ -262,6 +273,7 @@ class Manager:
         self.single = (ap == self.sta) or not iface_exists(ap)
         if self.single:
             ap = self.sta
+        self.always = conf["AP_ALWAYS"] == "1" and not self.single
         if not conf["AP_SSID"]:
             conf["AP_SSID"] = "EgoRig-Setup-" + iface_mac(self.sta).replace(":", "")[-4:].upper()
         self.hotspot = Hotspot(conf, ap, self.single)
@@ -279,7 +291,7 @@ class Manager:
             return dict(self.state)
 
     def refresh_scan(self):
-        if self.single and self.hotspot.up:
+        if self.always or (self.single and self.hotspot.up):
             return self.networks   # không quét được khi interface duy nhất đang làm AP
         nets = scan(self.sta, rescan=True)
         if nets:
@@ -287,12 +299,29 @@ class Manager:
         return self.networks
 
     def finish_later(self):
+        if self.always:
+            return            # hotspot luôn bật: không bao giờ tự tắt
         def _f():
             time.sleep(int(self.c["DONE_GRACE"]))
             self.done.set()
         threading.Thread(target=_f, daemon=True).start()
 
+    def sta_off(self):
+        """Chế độ luôn bật: ngắt STA khỏi wifi nhà để chip chỉ chạy 1 AP (tránh sập driver 8189fs)."""
+        run(["nmcli", "dev", "disconnect", self.sta], 15)
+        run(["nmcli", "dev", "set", self.sta, "managed", "no"], 10)
+        run(["ip", "link", "set", self.sta, "down"])
+        log(f"Đã ngắt {self.sta} khỏi wifi nhà (hotspot luôn bật)")
+
+    def sta_on(self):
+        run(["ip", "link", "set", self.sta, "up"])
+        run(["nmcli", "dev", "set", self.sta, "managed", "yes"], 10)
+
     def connect(self, ssid, password, hidden):
+        if self.always:
+            self.set_state(state="failed", message="Box đang ở chế độ hotspot luôn bật: wifi nhà bị tắt. "
+                           "Muốn dùng wifi nhà: đặt AP_ALWAYS=0 trong /etc/ego-wifi-setup.conf rồi khởi động lại box.")
+            return
         self.set_state(state="connecting", message=f"Đang kết nối tới “{ssid}”…", ip="")
         log(f"Thử kết nối SSID={ssid!r} hidden={hidden}")
         if self.single:
@@ -307,7 +336,8 @@ class Manager:
         r = run(cmd, 60)
         ok, name, ip = sta_status(self.sta)
         if r.returncode == 0 and ok:
-            msg = f"Đã kết nối “{ssid}”. IP của box: {ip}. Hotspot sẽ tắt sau {self.c['DONE_GRACE']} giây."
+            msg = f"Đã kết nối “{ssid}”. IP của box: {ip}. " + (
+                "Hotspot vẫn bật." if self.always else f"Hotspot sẽ tắt sau {self.c['DONE_GRACE']} giây.")
             self.set_state(state="connected", message=msg, ip=ip)
             log(f"Kết nối thành công: {name} ip={ip}")
             self.finish_later()
@@ -337,8 +367,14 @@ class Manager:
         was_ok = sta_status(self.sta)[0]   # --force khi đang có wifi: không tự tắt
         while not self.done.is_set():
             time.sleep(10)
+            if self.always and not self.hotspot.alive():
+                log("Hotspot bị tắt (hostapd/dnsmasq dừng) -> bật lại")
+                self.hotspot.stop()
+                time.sleep(2)
+                self.hotspot.start()
+                continue
             st = self.get_state()["state"]
-            if st in ("connecting", "connected"):
+            if self.always or st in ("connecting", "connected"):
                 continue
             if not self.single:
                 ok, name, ip = sta_status(self.sta)
@@ -459,6 +495,7 @@ def make_handler(mgr):
     ap_ip = mgr.c["AP_IP"]
     port = mgr.c["PORT"]
     own_hosts = {ap_ip, f"{ap_ip}:{port}"}
+    captive_url = mgr.c["CAPTIVE_URL"].strip()
 
     class H(BaseHTTPRequestHandler):
         server_version = "ego-wifi-setup"
@@ -486,7 +523,10 @@ def make_handler(mgr):
             # điện thoại hỏi connectivitycheck.gstatic.com, captive.apple.com... -> đẩy về trang cấu hình
             host = (self.headers.get("Host") or "").lower()
             if host not in own_hosts:
-                self.redirect("/")
+                if captive_url:
+                    self.send(302, "", extra={"Location": captive_url})
+                else:
+                    self.redirect("/")
                 return True
             return False
 
@@ -574,7 +614,14 @@ def main():
         log(f"Không thấy {sta}; bỏ qua.")
         return 0
 
-    if not args.force:
+    always = conf["AP_ALWAYS"] == "1" and conf["AP_IFACE"] != sta
+    if always:
+        for _ in range(30):
+            if iface_exists(conf["AP_IFACE"]):
+                break
+            time.sleep(1)
+        always = iface_exists(conf["AP_IFACE"])
+    if not args.force and not always:
         log(f"Chờ tối đa {conf['BOOT_WAIT']}s để {sta} tự kết nối wifi…")
         if wait_connected(sta, int(conf["BOOT_WAIT"])):
             ok, name, ip = sta_status(sta)
@@ -582,9 +629,15 @@ def main():
             return 0
 
     mgr = Manager(conf)
-    log(f"Chế độ: {'1 interface' if mgr.single else 'song song'} (STA={sta}, AP={mgr.hotspot.ap})")
-    mgr.networks = scan(sta)
-    log(f"Quét thấy {len(mgr.networks)} mạng")
+    log(f"Chế độ: {'1 interface' if mgr.single else 'song song'}{', LUÔN BẬT' if mgr.always else ''} "
+        f"(STA={sta}, AP={mgr.hotspot.ap})")
+    if conf["AP_ALWAYS"] == "1" and not mgr.always:
+        log(f"AP_ALWAYS=1 cần AP_IFACE riêng ({conf['AP_IFACE']} không có) -> chạy như chế độ cấu hình thường")
+    if mgr.always:
+        mgr.sta_off()
+    else:
+        mgr.networks = scan(sta)
+        log(f"Quét thấy {len(mgr.networks)} mạng")
 
     def on_signal(*_):
         mgr.done.set()
@@ -592,7 +645,9 @@ def main():
     signal.signal(signal.SIGINT, on_signal)
 
     if not mgr.hotspot.start():
-        return 2
+        if mgr.always:
+            mgr.sta_on()
+        return 2   # systemd Restart=on-failure thử lại sau 10 s
     srv = FreeBindServer((conf["AP_IP"], int(conf["PORT"])), make_handler(mgr))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     threading.Thread(target=mgr.watch, daemon=True).start()
@@ -600,6 +655,8 @@ def main():
     mgr.done.wait()
     srv.shutdown()
     mgr.hotspot.stop()
+    if mgr.always:
+        mgr.sta_on()   # dừng service -> trả wlan0 cho NetworkManager
     log("Kết thúc.")
     return 0
 

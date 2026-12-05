@@ -18,7 +18,7 @@ Camera trên box: `/dev/egocam` (udev `armbian/99-ego-rig-cam.rules`, 2026-12-05
 | `frames.csv` | `idx, v4l2_seq, v4l2_ts_us, host_us, offset, size` — thời gian CLOCK_MONOTONIC (µs); `v4l2_seq` nhảy cóc = rớt khung |
 | `pico.bin` | byte thô từ Pico (`docs/protocol.md`) |
 | `pico_reads.csv` | `host_us, byte_offset, n` mỗi lần đọc serial → ánh xạ đồng hồ Pico ↔ host |
-| `strobe.csv` | `seq, t_rise_us, t_fall_us, t_mid_us, host_rx_us` (giải mã sau khi dừng) |
+| `strobe.csv` | `seq, t_rise_us, t_fall_us, t_mid_us, host_rx_us` — **giải mã hoãn** (2026-12-05): box KHÔNG giải mã (`meta.pico_decoded = "deferred"`); `align.py` / `export_kalibr.py` tự giải mã `pico.bin` lần đầu chạy trên PC. Muốn giải mã ngay khi dừng: `EGO_DECODE_AT_STOP=1` |
 | `imu.csv`, `status.csv`, `pico_log.txt` | IMU (GĐ1), trạng thái 1 Hz, HELLO/LOG |
 | `meta.json` | tham số, định dạng thật của camera, HELLO, số khung, rớt, lỗi |
 
@@ -69,8 +69,8 @@ Cấu hình `/etc/ego-recorder.conf` (mẫu `armbian/ego-recorder.conf`; **chú 
 - **Chép về máy tính**: `python host\offload.py --dest D:\ego_data` (chạy trong PowerShell; Git Bash đổi đường dẫn
   `/root/...` sai). Chép bằng ssh+tar theo luồng, kiểm kích thước từng file, đúng hết mới đánh dấu `.offloaded` trên box.
 - Lưu lượng ~0,42 MB/s ≈ 1,5 GB/giờ (1280x480@30 + IMU 400 Hz).
-- Rút điện: dữ liệu được fsync mỗi ~10 s; `meta.json` có `status=recording`. Lần khởi động sau tự cứu (giải mã
-  pico.bin, `status=recovered`). Thử `kill -9`: mất ~2–3 s cuối, align vẫn ghép 100 %. Cứu tay: `recorder.py --recover <seg>`.
+- Rút điện: dữ liệu được fsync mỗi ~10 s; `meta.json` có `status=recording`. Lần khởi động sau tự cứu NHẸ (chỉ đếm khung,
+  sửa meta, `status=recovered`, không giải mã — không chặn việc ghi). Thử `kill -9`: mất ~2–3 s cuối, align vẫn ghép 100 %. Cứu tay (có giải mã): `recorder.py --recover <seg>`.
 - Dừng gọn: `systemctl stop ego-recorder`; tắt hẳn tự ghi: `ENABLED=0` hoặc `systemctl disable ego-recorder`.
 - Log: `journalctl -u ego-recorder -f` (in trạng thái mỗi 10 s).
 

@@ -4,6 +4,7 @@
 #
 #   bash install.sh                    cài tất cả (gói apt, driver wifi, Pico, thẻ SD, recorder, wifi-setup)
 #   bash install.sh --hostname ego-02  như trên + đổi tên máy (nên đặt khác nhau giữa các box)
+#   bash install.sh --hostname ego-02 --ap EgoRig-02   + hotspot LUÔN BẬT EgoRig-02 (quét QR xem camera)
 #   bash install.sh --check            CHỈ KIỂM TRA, không thay đổi gì (chạy trước và sau khi cài)
 #
 # Tùy chọn: --no-apt (không apt-get, box không có mạng; khi đó dùng debs/ nếu có)
@@ -13,12 +14,13 @@
 set -uo pipefail
 cd "$(dirname "$(readlink -f "$0")")"
 
-CHECK=0 APT=1 WIFI=1 KEYS=1 START=1 NEWHOST=""
+CHECK=0 APT=1 WIFI=1 KEYS=1 START=1 NEWHOST="" APNAME=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --check) CHECK=1 ;; --no-apt) APT=0 ;; --no-wifi) WIFI=0 ;; --no-ssh-keys) KEYS=0 ;; --no-start) START=0 ;;
     --hostname) NEWHOST="${2:?thiếu tên}"; shift ;;
-    -h|--help) sed -n '2,13p' "$0"; exit 0 ;;
+    --ap) APNAME="${2:?thiếu tên hotspot}"; shift ;;
+    -h|--help) sed -n '2,14p' "$0"; exit 0 ;;
     *) echo "Tùy chọn lạ: $1"; exit 2 ;;
   esac; shift
 done
@@ -125,7 +127,8 @@ bash armbian/install_recorder.sh
 
 if [ "$WIFI" = 1 ]; then
   step "7. Hotspot cấu hình wifi (ego-wifi-setup)"
-  bash armbian/wifi-setup/install.sh
+  if [ -n "$APNAME" ]; then bash armbian/wifi-setup/install.sh --ap "$APNAME"
+  else bash armbian/wifi-setup/install.sh; fi
 fi
 
 set +e

@@ -13,21 +13,32 @@ while [ $# -gt 0 ]; do case "$1" in --box) BOX="${2:?}"; shift ;; *) echo "Tùy 
 
 NAME="ego-box-bundle_$(date +%Y%m%d)"
 STAGE="$(mktemp -d)/$NAME"
-mkdir -p "$STAGE"/{host,armbian/wifi-setup,driver,ssh}
+mkdir -p "$STAGE"/{host,armbian/wifi-setup,armbian/systemd,driver,ssh}
 lf() { sed 's/\r$//' "$1" > "$2"; }   # box cần LF
 
 # Mã chạy trên box (danh sách giống install_recorder.sh)
-for f in recorder.py autorec.py live_view.py v4l2cap.py pico_proto.py pico_dump.py align.py export_kalibr.py; do
+for f in recorder.py autorec.py live_view.py v4l2cap.py pico_proto.py pico_dump.py align.py export_kalibr.py \
+         calib_rec.py focus_server.py; do
   lf "$ROOT/host/$f" "$STAGE/host/$f"
 done
 for f in install_recorder.sh ego-recorder.conf ego-recorder.service ego-sd ego-sd@.service 99-ego-rig-sd.rules 99-ego-rig-cam.rules \
-         99-ego-rig-pico.rules build_wifi_8189fs.sh rtl8189fs-ophub-cfg80211.patch check_box.sh; do
+         99-ego-rig-pico.rules build_wifi_8189fs.sh rtl8189fs-ophub-cfg80211.patch check_box.sh ego-watchdog-test \
+         systemd/ego-journald.conf; do
   lf "$ROOT/armbian/$f" "$STAGE/armbian/$f"
 done
 for f in install.sh ego_wifi_setup.py ego-wifi-setup.service ego-wifi-setup.conf; do
   lf "$ROOT/armbian/wifi-setup/$f" "$STAGE/armbian/wifi-setup/$f"
 done
 lf "$ROOT/armbian/deploy/install.sh" "$STAGE/install.sh"
+# Hiệu chỉnh Kalibr theo board_id Pico (calib/boards.txt) -> calib/<board_id>/ trong gói
+while read -r bid name cc ic; do
+  case "$bid" in ''|\#*) continue ;; esac
+  bid="$(echo "$bid" | tr 'A-F' 'a-f')"; mkdir -p "$STAGE/calib/$bid"
+  lf "$ROOT/calib/$cc" "$STAGE/calib/$bid/camchain.yaml"
+  [ "$ic" != "-" ] && lf "$ROOT/calib/$ic" "$STAGE/calib/$bid/camchain-imucam.yaml"
+  printf 'bo: %s\nboard_id: %s\nstereo: calib/%s\nimucam: calib/%s\n' "$name" "$bid" "$cc" "$ic" > "$STAGE/calib/$bid/INFO.txt"
+  echo "Hiệu chỉnh: $name ($bid)"
+done < <(sed 's/\r$//' "$ROOT/calib/boards.txt")
 lf "$ROOT/armbian/deploy/README.md" "$STAGE/README.md"
 cp "$ROOT"/armbian/driver/*.ko "$STAGE/driver/"
 

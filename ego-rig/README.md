@@ -91,6 +91,13 @@ Thành công thì sau 20 s hotspot tự tắt; NetworkManager lưu mạng và t�
   Android hiện thông báo "Đăng nhập vào mạng" — bấm vào để mở trang (máy không tự mở).
 - Nếu router lên muộn và NetworkManager tự kết nối lại được, hotspot cũng tự tắt.
 
+**Hotspot luôn bật + thẻ QR (2026-12-05):** `sudo bash install.sh --ap EgoRig-01` → box luôn phát `EgoRig-01`
+(mật khẩu `AP_PASSWORD`), địa chỉ box trên mạng đó cố định `10.42.0.1` (mọi box dùng chung). Captive portal đưa
+điện thoại về trang xem `http://10.42.0.1:8080/` (iPhone tự mở, Android bấm thông báo "Đăng nhập vào mạng");
+trang cấu hình wifi vẫn ở `http://10.42.0.1/`. **wlan0 bị ngắt khỏi wifi nhà** khi hotspot luôn bật (box sập khi
+chạy AP kênh 6 + STA kênh 7 cùng lúc) → SSH qua dây mạng. Thẻ in: `python host/box_qr.py EgoRig-01 EgoRig-02`
+(cần `pip install segno`) → `deliverables/qr/<SSID>_the.png` gồm QR wifi + QR link. Tắt: `AP_ALWAYS=0` rồi reboot.
+
 ```bash
 cd armbian/wifi-setup && sudo bash install.sh        # cài + enable service
 sudo systemctl stop ego-wifi-setup; sudo ego-wifi-setup --force   # bật hotspot ngay

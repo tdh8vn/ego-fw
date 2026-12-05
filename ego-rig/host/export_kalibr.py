@@ -67,6 +67,11 @@ def main():
             break
     print(f"Ảnh: {n} cặp → {out}/cam0, cam1 ({half}×{img.shape[0]} mỗi mắt)")
 
+    if not os.path.exists(os.path.join(sdir, "imu.csv")) and os.path.exists(os.path.join(sdir, "pico.bin")):
+        import sys
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import recorder  # noqa: E402  (giải mã hoãn, 2026-12-05)
+        recorder.ensure_decoded(sdir)
     ip = os.path.join(sdir, "imu.csv")
     nimu = 0
     if os.path.exists(ip):

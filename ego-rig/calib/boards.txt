@@ -1,0 +1,6 @@
+# Bảng bộ rig: board_id Pico (gói HELLO, chữ thường) -> file hiệu chỉnh (đường dẫn tính từ calib/).
+# make_bundle.sh chép thành calib/<board_id>/{camchain.yaml,camchain-imucam.yaml,INFO.txt} trong gói cài box
+# -> /opt/ego-rig/calib/<board_id>/ ; recorder.py tự chép vào <phiên>/calib/ theo Pico đang cắm.
+# Giả định: camera đi cố định với mạch Pico đó (camera không có serial USB riêng). Tháo camera sang mạch khác = hiệu chỉnh lại.
+# Cột: board_id  tên_bộ  camchain_stereo  camchain_imucam(- nếu chưa có)
+4250305539333108  bo2_cam2  cam2/camchain_cam2_2026-12-05.yaml  cam2/camchain-imucam_cam2_2026-12-05.yaml

@@ -1,0 +1,16 @@
+#!/bin/sh
+# EGO-RIG (2026-12-05): test-binary cho watchdog daemon (/etc/watchdog.conf: test-binary = /usr/local/sbin/ego-watchdog-test).
+# Trả về 0 = ổn. Khác 0 = watchdog khởi động lại box.
+# Chỉ báo lỗi khi recorder ĐANG GHI (/run/ego-recorder/recording) mà quá STALE_S giây không có khung mới
+# (/run/ego-recorder/alive = /proc/uptime lần cuối có khung, do host/recorder.py ghi). Dừng ghi / chờ camera -> luôn 0.
+# Dùng /proc/uptime (đơn điệu) chứ không dùng giờ hệ thống: box không có RTC, chrony có thể nhảy giờ.
+STALE_S=120
+D=/run/ego-recorder
+[ -f "$D/recording" ] || exit 0
+now=$(cut -d. -f1 /proc/uptime)
+last=$(cut -d. -f1 "$D/alive" 2>/dev/null)
+[ -n "$last" ] || last=0
+age=$((now - last))
+[ "$age" -lt "$STALE_S" ] && exit 0
+logger -t ego-watchdog "recorder đang ghi nhưng $age s không có khung mới -> watchdog khởi động lại box"
+exit 1
