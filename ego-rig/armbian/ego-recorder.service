@@ -1,0 +1,19 @@
+[Unit]
+Description=EGO-RIG tu ghi camera + Pico khi bat nguon
+After=local-fs.target systemd-udev-settle.service
+Wants=systemd-udev-settle.service
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/ego-recorder.conf
+ExecStart=/usr/bin/python3 -u /opt/ego-rig/host/autorec.py
+Restart=always
+RestartSec=5
+KillSignal=SIGTERM
+TimeoutStopSec=30
+Nice=-5
+IOSchedulingClass=best-effort
+IOSchedulingPriority=0
+
+[Install]
+WantedBy=multi-user.target

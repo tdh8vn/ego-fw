@@ -1,0 +1,83 @@
+#!/bin/bash
+# Thẻ SD cho EGO-RIG (khe SD của box, d0072000.mmc). Cài: /usr/local/sbin/ego-sd (install_recorder.sh).
+#   ego-sd status         thẻ đang gắn?, còn trống, nơi recorder đang ghi
+#   ego-sd eject          THÁO AN TOÀN: recorder chuyển sang eMMC (không hở khung), đóng xong đoạn trên thẻ, tháo gắn
+#                         -> báo "RÚT THẺ ĐƯỢC"
+#   ego-sd mount          gắn lại thẻ đang cắm (sau eject mà chưa rút)
+#   ego-sd mount <dev>    / umount <dev>   do udev + ego-sd@.service gọi khi cắm / rút thẻ
+# Định dạng thẻ: exFAT (khuyên dùng, Windows đọc thẳng), FAT32 hoặc ext4.
+MP=/media/sd
+RUN=/run/ego-sd
+SDPATH=platform-d0072000.mmc
+log() { echo "ego-sd: $*"; logger -t ego-sd -- "$*" 2>/dev/null || true; }
+
+sd_devs() {   # các phân vùng/đĩa có hệ thống file trên khe SD
+  for b in /sys/class/block/mmcblk*; do
+    d=$(basename "$b")
+    p=$(udevadm info -q property -n "$d" 2>/dev/null)
+    echo "$p" | grep -q "^ID_PATH=$SDPATH$" && echo "$p" | grep -q '^ID_FS_USAGE=filesystem$' && echo "$d"
+  done
+}
+
+do_mount() {
+  dev=/dev/$1
+  [ -b "$dev" ] || { log "không thấy $dev"; exit 1; }
+  if mountpoint -q "$MP"; then log "$MP đã gắn ($(findmnt -n -o SOURCE "$MP")), bỏ qua $dev"; exit 0; fi
+  rm -f "$RUN/eject"
+  fs=$(blkid -o value -s TYPE "$dev")
+  case "$fs" in
+    exfat) opt="rw,noatime,uid=0,gid=0,fmask=0022,dmask=0022,iocharset=utf8,errors=remount-ro"
+           command -v fsck.exfat >/dev/null && timeout 120 fsck.exfat -p "$dev" ;;
+    vfat)  opt="rw,noatime,uid=0,gid=0,fmask=0022,dmask=0022,utf8,shortname=mixed,errors=remount-ro"
+           timeout 120 fsck.vfat -a "$dev" >/dev/null ;;
+    ext4|ext3|ext2) opt="rw,noatime,errors=remount-ro"; timeout 300 fsck -p "$dev" ;;
+    *) log "$dev: hệ thống file '$fs' không hỗ trợ (cần exFAT/FAT32/ext4)"; exit 1 ;;
+  esac
+  mkdir -p "$MP"
+  if mount -t "$fs" -o "$opt" "$dev" "$MP"; then
+    log "đã gắn $dev ($fs) vào $MP, trống $(df -h --output=avail "$MP" | tail -1 | tr -d ' ')"
+  else
+    log "gắn $dev thất bại"; exit 1
+  fi
+}
+
+do_umount() {
+  mountpoint -q "$MP" || exit 0
+  src=$(findmnt -n -o SOURCE "$MP")
+  if [ -n "$1" ] && [ "$src" != "/dev/$1" ]; then exit 0; fi
+  sync -f "$MP" 2>/dev/null
+  umount "$MP" 2>/dev/null || { umount -l "$MP"; log "thẻ $src bị rút khi còn đang dùng -> tháo gắn kiểu lazy"; exit 0; }
+  log "đã tháo gắn $src"
+}
+
+case "$1" in
+  mount)
+    if [ -n "$2" ]; then do_mount "$2"; else
+      for d in $(sd_devs); do systemctl start "ego-sd@$d.service"; done
+      mountpoint -q "$MP" && log "thẻ đã gắn ở $MP" || { log "không có thẻ để gắn"; exit 1; }
+    fi ;;
+  umount) do_umount "$2" ;;
+  eject)
+    if ! mountpoint -q "$MP"; then log "không có thẻ đang gắn — rút được"; exit 0; fi
+    mkdir -p "$RUN"; touch "$RUN/eject"
+    src=$(findmnt -n -o SOURCE "$MP")
+    echo "Đang yêu cầu recorder rời thẻ ..."
+    for i in $(seq 1 90); do
+      fuser -m "$MP" >/dev/null 2>&1 || break
+      sleep 1
+    done
+    if fuser -m "$MP" >/dev/null 2>&1; then
+      log "sau 90 s vẫn còn chương trình dùng thẻ:"; fuser -vm "$MP"; rm -f "$RUN/eject"; exit 1
+    fi
+    systemctl stop "ego-sd@$(basename "$src").service" 2>/dev/null
+    mountpoint -q "$MP" && do_umount
+    if mountpoint -q "$MP"; then log "tháo gắn thất bại"; exit 1; fi
+    log "ĐÃ THÁO AN TOÀN $src — RÚT THẺ ĐƯỢC. (Không rút mà muốn dùng lại: ego-sd mount)" ;;
+  status|"")
+    if mountpoint -q "$MP"; then
+      echo "Thẻ: $(findmnt -n -o SOURCE,FSTYPE "$MP"), trống $(df -h --output=avail "$MP" | tail -1 | tr -d ' ')"
+    else echo "Thẻ: không gắn"; fi
+    [ -e "$RUN/eject" ] && echo "Đang có yêu cầu tháo (eject)."
+    journalctl -u ego-recorder -n 200 --no-pager -o cat 2>/dev/null | grep "Nơi lưu" | tail -1 ;;
+  *) echo "dùng: ego-sd [status|eject|mount]"; exit 2 ;;
+esac

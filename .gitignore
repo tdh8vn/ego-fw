@@ -1,0 +1,13 @@
+# Dữ liệu ghi / hiệu chỉnh thô (nhiều GB) — không đưa lên git
+ego-rig/calib/data/
+ego-rig/calib/cam2/data/
+*.bag
+*.mjpeg
+
+# Build / cache
+__pycache__/
+*.pyc
+ego-rig/firmware/build/
+
+# Cục bộ
+.claude/settings.local.json

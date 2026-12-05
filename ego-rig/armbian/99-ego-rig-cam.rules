@@ -1,0 +1,3 @@
+# Camera stereo (cầu Sunplus 1bcf:2d4f) -> /dev/egocam: node quay ảnh (index 0), không phải node metadata.
+# Số /dev/videoN đổi được (camera rớt USB lúc khởi động -> video2), tên này thì không. (2026-12-05)
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="1bcf", ATTRS{idProduct}=="2d4f", ATTR{index}=="0", SYMLINK+="egocam", GROUP="video", MODE="0660"

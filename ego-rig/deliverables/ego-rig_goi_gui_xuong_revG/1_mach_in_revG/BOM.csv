@@ -1,0 +1,5 @@
+Ref,Qty,Value,Ghi chu
+U1,1,Raspberry Pi Pico (ban cong USB-C),cam qua 2 hang rao chan duc 2.54 mm 20 chan
+-,2,Hang rao chan duc 2.54 mm 1x20,han o mat dong
+R1,1,1 kOhm,tro cam 1/4 W be chan han nam len 2 pad (hoac tro dan 1206 + noi thiec); 470 Ohm - 2.2 kOhm deu duoc
+-,1,Day 9 soi 28-30 AWG,7 soi cho IMU + 2 soi STROBE/GND camera

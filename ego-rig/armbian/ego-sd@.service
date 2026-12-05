@@ -1,0 +1,11 @@
+[Unit]
+Description=EGO-RIG thẻ SD %I -> /media/sd
+BindsTo=dev-%i.device
+After=dev-%i.device
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/ego-sd mount %I
+ExecStop=/usr/local/sbin/ego-sd umount %I
+TimeoutStartSec=360

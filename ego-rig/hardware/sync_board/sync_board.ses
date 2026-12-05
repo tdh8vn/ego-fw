@@ -1,0 +1,119 @@
+(session "sync_board"
+  (base_design "sync_board")
+  (placement
+    (resolution um 10)
+    (component "RaspberryPi_Pico_Common_THT"
+      (place U1 1536300 -1036100 front 270)
+    )
+    (component "MountingHole_2.2mm_M2"
+      (place H1 1019000 -1019000 front 0)
+      (place H2 1781000 -1019000 front 0)
+      (place H3 1019000 -1231000 front 0)
+    )
+    (component "SolderWirePad_1x01_SMD_1.5x3mm"
+      (place "3V3" 1028300 -1165000 back 0)
+      (place CS 1079100 -1165000 back 0)
+      (place GND 1104500 -1165000 back 0)
+      (place "GND_CAM" 1363100 -1135000 back 0)
+      (place INT1 1180700 -1165000 back 0)
+      (place SCLK 1129900 -1165000 back 0)
+      (place SDI 1155300 -1165000 back 0)
+      (place SDO 1053700 -1165000 back 0)
+      (place STB 1337699.9900000002000000000000000000 -1135000 back 0)
+    )
+    (component "ego:R_LapSolder_10.16mm"
+      (place R1 1256900 -1130000 back 180)
+    )
+  )
+  (was_is
+  )
+  (routes 
+    (resolution um 10)
+    (parser
+      (host_cad "KiCad's Pcbnew")
+      (host_version "10.0.8")
+    )
+    (library_out 
+      (padstack "Via[0-1]_600:300_um"
+        (shape
+          (circle F.Cu 6000 0 0)
+        )
+        (shape
+          (circle B.Cu 6000 0 0)
+        )
+        (attach off)
+      )
+      (padstack "Via[0-1]_800:400_um"
+        (shape
+          (circle F.Cu 8000 0 0)
+        )
+        (shape
+          (circle B.Cu 8000 0 0)
+        )
+        (attach off)
+      )
+    )
+    (network_out 
+      (net GND
+        (wire
+          (path B.Cu 4000
+            1485500 -1053392
+            1485500 -1036100
+          )
+        )
+        (wire
+          (path B.Cu 4000
+            1485500 -1213900
+            1485500 -1053392
+          )
+        )
+        (wire
+          (path B.Cu 4000
+            1485500 -1053392
+            1375792 -1053392
+            1358500 -1036100
+          )
+        )
+        (wire
+          (path B.Cu 4000
+            1231500 -1036100
+            1248680 -1018920
+            1341320 -1018920
+            1358500 -1036100
+          )
+        )
+        (wire
+          (path B.Cu 4000
+            1104500 -1036100
+            1121680 -1018920
+            1214320 -1018920
+            1231500 -1036100
+          )
+        )
+        (wire
+          (path B.Cu 4000
+            1358500 -1185941
+            1259459 -1185941
+            1231500 -1213900
+          )
+        )
+        (wire
+          (path B.Cu 4000
+            1104500 -1213900
+            1121679 -1231079
+            1214321 -1231079
+            1231500 -1213900
+          )
+        )
+        (wire
+          (path B.Cu 4000
+            1358500 -1213900
+            1375679 -1231079
+            1468321 -1231079
+            1485500 -1213900
+          )
+        )
+      )
+    )
+  )
+)

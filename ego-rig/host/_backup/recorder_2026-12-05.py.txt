@@ -1,0 +1,505 @@
+"""GĐ4 — recorder chạy trên TV box: ghi khung MJPEG thô của camera + toàn bộ gói của Pico (fw_main).
+
+  python3 recorder.py                         # ghi tới khi Ctrl-C
+  python3 recorder.py --duration 60 --size 1280x480 --fps 30
+  python3 recorder.py --video /dev/video1 --pico /dev/ttyACM0 --out ~/recordings
+
+  python3 recorder.py --segment 600           # chia đoạn 10 phút NỐI LIỀN: <phiên>/seg000, seg001, ...
+
+Mỗi phiên (hoặc mỗi đoạn) là 1 thư mục:
+  video.mjpeg      các khung JPEG nối liền (không giải mã, không nén lại)
+  frames.csv       idx, v4l2_seq, v4l2_ts_us, host_us, offset, size      (thời gian: CLOCK_MONOTONIC, µs)
+  pico.bin         byte thô từ Pico (gói nhị phân, xem docs/protocol.md)
+  pico_reads.csv   host_us, byte_offset, n   (mỗi lần đọc serial → ánh xạ đồng hồ Pico ↔ host)
+  strobe.csv, imu.csv, status.csv, pico_log.txt   giải mã sau khi dừng
+  meta.json        tham số, định dạng thật của camera, HELLO của Pico, thống kê
+Chia đoạn: camera không đóng -> khung cuối đoạn trước và khung đầu đoạn sau liền nhau (không mất/không trùng khung).
+Dữ liệu Pico 2 đoạn liền kề CHỒNG ~1 s (OVERLAP_S) để khung sát ranh giới vẫn ghép STROBE; khi nối đoạn, bỏ gói IMU/STROBE
+trùng theo seq.
+Xem lại: ffmpeg -framerate 30 -i video.mjpeg -c copy video.mkv
+"""
+import argparse
+import collections
+import csv
+import json
+import os
+import signal
+import sys
+import threading
+import time
+from datetime import datetime
+
+import serial
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pico_proto import Hello, Imu, Log, Parser, Status, Strobe  # noqa: E402
+from v4l2cap import Capture  # noqa: E402
+
+
+def mono_us():
+    return time.clock_gettime_ns(time.CLOCK_MONOTONIC) // 1000
+
+
+def _bg_fsync(files):
+    """flush (nhanh, vào page cache) ngay trong luồng ghi, còn fsync (eMMC có thể mất vài trăm ms) chạy ở luồng
+    riêng trên bản dup của fd -> luồng đọc camera không bị chặn (trước đây gây rớt 3-5 khung mỗi 10 s)."""
+    fds = []
+    for f in files:
+        f.flush()
+        fds.append(os.dup(f.fileno()))
+
+    def run():
+        for fd in fds:
+            try:
+                os.fsync(fd)
+            except OSError:
+                pass
+            finally:
+                os.close(fd)
+
+    threading.Thread(target=run, daemon=True).start()
+
+
+# Cho trang xem trực tiếp (live_view.py), cùng tiến trình: chỉ gán tham chiếu, không chép -> không làm chậm ghi.
+#   LIVE["f"] = (jpeg, v4l2_seq, host_us, sdir) khung mới nhất; LIVE["stats"] = thống kê ~2 s/lần (None = không ghi)
+LIVE = {"f": None, "stats": None}
+
+OVERLAP_S = 1.0   # dữ liệu Pico của 2 đoạn liền nhau chồng lên nhau ~1 s (để khung sát ranh giới vẫn ghép được STROBE)
+
+
+class CamThread(threading.Thread):
+    """Ghi khung MJPEG. rotate(sdir) chuyển sang đoạn mới ĐÚNG ranh giới khung, camera không đóng -> không hở."""
+
+    def __init__(self, cap, sdir):
+        super().__init__(daemon=True)
+        self.cap, self.stop = cap, False
+        self.n = self.bytes = self.seq_gaps = self.bad_jpeg = 0      # tổng cả lần ghi
+        self.last_seq = None
+        self.err = None
+        self.sync = False
+        self.pending = None
+        self.closed = {}          # sdir -> thống kê đoạn (đã đóng file)
+        self._open(sdir)
+
+    def _open(self, sdir):
+        self.sdir = sdir
+        self.fv = open(os.path.join(sdir, "video.mjpeg"), "wb", buffering=4 << 20)
+        self.fc = open(os.path.join(sdir, "frames.csv"), "w", newline="", buffering=1 << 16)
+        self.w = csv.writer(self.fc)
+        self.w.writerow(["idx", "v4l2_seq", "v4l2_ts_us", "host_us", "offset", "size"])
+        self.off = 0
+        self.seg = {"frames": 0, "v4l2_seq_gaps": 0, "bad_jpeg": 0, "first_host_us": None, "last_host_us": None}
+
+    def _close(self):
+        for f in (self.fv, self.fc):      # thẻ SD bị rút: đóng lỗi cũng bỏ qua, luồng vẫn ghi tiếp sang đoạn mới
+            try:
+                f.close()
+            except OSError:
+                pass
+        self.closed[self.sdir] = self.seg
+
+    def rotate(self, sdir):
+        self.pending = sdir
+
+    def run(self):
+        try:
+            while not self.stop:
+                r = self.cap.read(1.0)
+                if r is None:
+                    continue
+                data, seq, ts, host = r
+                if self.pending:
+                    nd, self.pending = self.pending, None
+                    self._close()
+                    self._open(nd)
+                bad = not (data[:2] == b"\xff\xd8")
+                gap = seq - self.last_seq - 1 if self.last_seq is not None and seq != self.last_seq + 1 else 0
+                self.last_seq = seq
+                self.fv.write(data)
+                LIVE["f"] = (data, seq, host, self.sdir)
+                self.w.writerow([self.seg["frames"], seq, ts, host, self.off, len(data)])
+                self.off += len(data)
+                self.n += 1
+                self.bytes += len(data)
+                self.bad_jpeg += bad
+                self.seq_gaps += gap
+                s = self.seg
+                s["frames"] += 1
+                s["bad_jpeg"] += bad
+                s["v4l2_seq_gaps"] += gap
+                s["first_host_us"] = s["first_host_us"] or host
+                s["last_host_us"] = host
+                if self.sync:
+                    self.sync = False
+                    _bg_fsync((self.fv, self.fc))
+        except Exception as e:  # noqa: BLE001
+            self.err = repr(e)
+        finally:
+            self._close()
+
+
+class _PicoOut:
+    def __init__(self, sdir):
+        self.sdir = sdir
+        self.fb = open(os.path.join(sdir, "pico.bin"), "wb", buffering=1 << 16)
+        self.fr = open(os.path.join(sdir, "pico_reads.csv"), "w", newline="", buffering=1 << 16)
+        self.w = csv.writer(self.fr)
+        self.w.writerow(["host_us", "byte_offset", "n"])
+        self.off = 0
+
+    def write(self, host, d):
+        self.w.writerow([host, self.off, len(d)])
+        self.fb.write(d)
+        self.off += len(d)
+
+    def sync(self):
+        _bg_fsync((self.fb, self.fr))
+
+    def close(self):
+        for f in (self.fb, self.fr):
+            try:
+                f.close()
+            except OSError:
+                pass
+
+
+class PicoThread(threading.Thread):
+    """Ghi byte thô của Pico. rotate(sdir): đoạn mới bắt đầu bằng ~OVERLAP_S giây dữ liệu cuối của đoạn cũ, đoạn cũ
+    ghi tiếp thêm ~OVERLAP_S giây rồi mới đóng -> không mất gói nào ở ranh giới (gói trùng lọc theo seq)."""
+
+    def __init__(self, port, sdir):
+        super().__init__(daemon=True)
+        self.s = serial.Serial(port, 115200, timeout=0.05)
+        self.stop = False
+        self.out = _PicoOut(sdir)
+        self.old, self.old_until = None, 0
+        self.recent = collections.deque()
+        self.parser = Parser()
+        self.n_strobe = self.n_imu = 0
+        self.hello = None
+        self.last_status = None
+        self.err = None
+        self.sync = False
+        self.pending = None
+        self.closed = set()
+
+    def rotate(self, sdir):
+        self.pending = sdir
+
+    def _close_old(self):
+        if self.old:
+            self.old.close()
+            self.closed.add(self.old.sdir)
+            self.old = None
+
+    def run(self):
+        try:
+            self.s.reset_input_buffer()
+            self.s.write(b"z\nh\n")
+            while not self.stop:
+                d = self.s.read(1)                       # trả về ngay khi có byte → host_us chính xác
+                now = mono_us()
+                if self.old and now >= self.old_until:
+                    self._close_old()
+                if self.pending:
+                    nd, self.pending = self.pending, None
+                    self._close_old()
+                    self.old, self.old_until = self.out, now + int(OVERLAP_S * 1e6)
+                    self.out = _PicoOut(nd)
+                    for h, x in self.recent:
+                        self.out.write(h, x)
+                if not d:
+                    continue
+                n = self.s.in_waiting
+                if n:
+                    d += self.s.read(n)
+                self.out.write(now, d)
+                if self.old:
+                    self.old.write(now, d)
+                self.recent.append((now, d))
+                while self.recent and now - self.recent[0][0] > OVERLAP_S * 1e6:
+                    self.recent.popleft()
+                if self.sync:
+                    self.sync = False
+                    self.out.sync()
+                for p in self.parser.feed(d):
+                    if isinstance(p, Strobe):
+                        self.n_strobe += 1
+                    elif isinstance(p, Imu):
+                        self.n_imu += 1
+                    elif isinstance(p, Hello):
+                        self.hello = p
+                    elif isinstance(p, Status):
+                        self.last_status = p
+        except Exception as e:  # noqa: BLE001
+            self.err = repr(e)
+        finally:
+            self._close_old()
+            self.out.close()
+            self.closed.add(self.out.sdir)
+            self.s.close()
+
+
+def decode_session(sdir):
+    """Giải mã pico.bin → strobe.csv / imu.csv / status.csv / pico_log.txt, gắn host_us của lần đọc chứa gói."""
+    reads = []
+    with open(os.path.join(sdir, "pico_reads.csv")) as f:
+        r = csv.reader(f)
+        next(r)
+        reads = [(int(a), int(b), int(c)) for a, b, c in r]
+    data = open(os.path.join(sdir, "pico.bin"), "rb").read()
+    p = Parser()
+    out = {"strobe": [], "imu": [], "status": [], "log": []}
+    for host, off, n in reads:
+        for k in p.feed(data[off:off + n]):
+            if isinstance(k, Strobe):
+                out["strobe"].append([k.seq, k.t_rise, k.t_fall, k.t_mid, host])
+            elif isinstance(k, Imu):
+                out["imu"].append([k.seq, k.t, *k.acc, *k.gyr, k.temp, host])
+            elif isinstance(k, Status):
+                out["status"].append([k.t_us, k.strobe_n, k.imu_n, k.queue_drop, k.strobe_short, int(k.imu_present),
+                                      host])
+            elif isinstance(k, (Log, Hello)):
+                out["log"].append(f"{host} {k}")
+    heads = {"strobe": ["seq", "t_rise_us", "t_fall_us", "t_mid_us", "host_rx_us"],
+             "imu": ["seq", "t_us", "ax", "ay", "az", "gx", "gy", "gz", "temp", "host_rx_us"],
+             "status": ["t_us", "strobe_n", "imu_n", "queue_drop", "strobe_short", "imu_present", "host_rx_us"]}
+    for name, h in heads.items():
+        with open(os.path.join(sdir, f"{name}.csv"), "w", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(h)
+            w.writerows(out[name])
+    with open(os.path.join(sdir, "pico_log.txt"), "w") as f:
+        f.write("\n".join(out["log"]) + "\n")
+    return {k: len(v) for k, v in out.items()} | {"crc_errors": p.crc_errors, "junk_bytes": p.junk_bytes}
+
+
+def free_gb(path):
+    st = os.statvfs(path)
+    return st.f_bavail * st.f_frsize / 1e9
+
+
+def write_meta(sdir, meta):
+    tmp = os.path.join(sdir, "meta.json.tmp")
+    with open(tmp, "w") as f:
+        json.dump(meta, f, indent=2, ensure_ascii=False)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, os.path.join(sdir, "meta.json"))
+
+
+def disable_autosuspend():
+    try:   # tắt USB autosuspend (cần root) để camera/Pico không bị ngắt giữa chừng
+        with open("/sys/module/usbcore/parameters/autosuspend", "w") as f:
+            f.write("-1")
+    except OSError:
+        pass
+
+
+def _finalize(sdir, meta, cam, pico, reason, log, wait_s=15.0):
+    """Chờ cả 2 luồng đóng file của đoạn rồi giải mã Pico và ghi meta.json status=done."""
+    t_end = time.monotonic() + wait_s
+    while time.monotonic() < t_end:
+        cam_ok = sdir in cam.closed or not cam.is_alive()
+        pico_ok = not pico or sdir in pico.closed or not pico.is_alive()
+        if cam_ok and pico_ok:
+            break
+        time.sleep(0.1)
+    seg = cam.closed.get(sdir, {})
+    meta["stop_mono_us"] = seg.get("last_host_us") or mono_us()
+    meta["stop_reason"] = reason
+    meta["frames"] = seg.get("frames", 0)
+    meta["v4l2_seq_gaps"] = seg.get("v4l2_seq_gaps", 0)
+    meta["bad_jpeg"] = seg.get("bad_jpeg", 0)
+    meta["first_frame_host_us"] = seg.get("first_host_us")
+    meta["errors"] = {"camera": cam.err, "pico": pico.err if pico else None}
+    if pico:
+        meta["pico_hello"] = vars(pico.hello) if pico.hello else None
+        meta["pico_overlap_s"] = OVERLAP_S
+        try:
+            meta["pico_decoded"] = decode_session(sdir)
+        except Exception as e:  # noqa: BLE001
+            meta["pico_decoded"] = {"error": repr(e)}
+    meta["status"] = "done"
+    try:
+        write_meta(sdir, meta)
+    except OSError as e:
+        log(f"Không ghi được meta.json của {sdir} (thẻ SD bị rút?): {e!r}")
+        return
+    dur = (meta["stop_mono_us"] - meta["start_mono_us"]) / 1e6
+    log(f"Xong đoạn {sdir} ({reason}): {meta['frames']} khung / {dur:.1f} s, rớt {meta['v4l2_seq_gaps']}; "
+        + (f"Pico: {meta['pico_decoded']}" if pico else "không ghi Pico"))
+
+
+def record(sdir, video, size, fps, pico_port=None, duration=0, stopping=None, min_free_gb=0.0, extra_meta=None,
+           log=print, segment_s=0, next_sdir=None, on_tick=None, switch=None):
+    """Ghi vào sdir; nếu segment_s > 0 thì cứ segment_s giây chuyển sang đoạn next_sdir(i) (i = 1, 2, ...) mà KHÔNG
+    đóng camera/Pico -> các đoạn nối liền, không hở khung. extra_meta: dict hoặc hàm(i) -> dict.
+    on_tick(): gọi ~30 s một lần và trước mỗi đoạn mới (dọn đĩa).
+    switch(cur) -> bool: gọi mỗi ~2 s; True = chuyển NGAY sang đoạn mới next_sdir(i) (đổi nơi lưu: cắm/rút/tháo thẻ SD),
+    nối liền như chia đoạn. Trả về lý do dừng:
+    duration | signal | disk_full | camera_error | pico_error. meta.json mỗi đoạn: status=recording lúc mở, done lúc xong."""
+    w, h = (int(x) for x in size.lower().split("x"))
+    stopping = stopping or threading.Event()
+
+    def new_meta(d, i):
+        os.makedirs(d, exist_ok=True)
+        m = {"args": {"video": video, "pico": pico_port, "size": size, "fps": fps, "duration": duration,
+                      "segment_s": segment_s},
+             "status": "recording", "start_realtime": time.time(), "start_mono_us": mono_us(), "session": d,
+             "segment_index": i}
+        m.update((extra_meta(i) if callable(extra_meta) else extra_meta) or {})
+        return m
+
+    meta = new_meta(sdir, 0)
+    pico = None
+    if pico_port:
+        pico = PicoThread(pico_port, sdir)
+        pico.start()
+        time.sleep(0.3)
+    try:
+        cap = Capture(video, w, h, fps, nbuf=32)   # ~1 s đệm nếu luồng ghi bị khựng
+    except Exception:
+        if pico:
+            pico.stop = True
+            pico.join(3)
+        raise
+    cam_info = {"width": cap.width, "height": cap.height, "pixfmt": cap.pixfmt, "fps": cap.fps}
+    meta["camera"] = cam_info
+    write_meta(sdir, meta)
+    cam = CamThread(cap, sdir)
+    cam.start()
+    log(f"Ghi vào {sdir}  camera {cap.width}x{cap.height} {cap.pixfmt} @ {cap.fps:g} fps"
+        + ("" if pico else "  (KHÔNG có Pico)") + (f", đoạn {segment_s:g} s nối liền" if segment_s else ""))
+
+    t0 = time.monotonic()
+    seg_t0, seg_i, cur = t0, 0, sdir
+    finishers = []
+    last = (t0, 0, 0, 0)
+    last_tick = t0
+    reason = "signal"
+    k = 0
+    while not stopping.is_set():
+        stopping.wait(2.0)
+        if stopping.is_set():
+            break
+        now = time.monotonic()
+        k += 1
+        if duration and now - t0 >= duration:
+            reason = "duration"
+            break
+        dt = now - last[0]
+        fr = (cam.n - last[1]) / dt
+        mbps = (cam.bytes - last[2]) / dt / 1e6
+        srate = ((pico.n_strobe if pico else 0) - last[3]) / dt
+        st = pico.last_status if pico else None
+        if k % 5 == 1:
+            log(f"[{now - t0:6.1f}s] cam {fr:5.1f} fps {mbps:4.1f} MB/s, rớt(seq) {cam.seq_gaps}, khung {cam.n}"
+                + (f" | strobe {srate:5.1f}/s, tổng {pico.n_strobe}, CRC lỗi {pico.parser.crc_errors}"
+                   f", imu {pico.n_imu}" + (f", pico drop {st.queue_drop}" if st else "") if pico else ""))
+        LIVE["stats"] = {"t_rec_s": now - t0, "fps": fr, "mbps": mbps, "frames": cam.n, "seq_gaps": cam.seq_gaps,
+                         "pico": bool(pico), "strobe_hz": srate if pico else None,
+                         "imu_n": pico.n_imu if pico else None, "seg": cur}
+        last = (now, cam.n, cam.bytes, pico.n_strobe if pico else 0)
+        if cam.err or (fr == 0 and now - t0 > 5):
+            reason = "camera_error"
+            log("LỖI camera:", cam.err or "không có khung")
+            break
+        if pico and pico.err:
+            reason = "pico_error"
+            log("LỖI Pico:", pico.err)
+            break
+        sw = False
+        if switch and next_sdir:
+            try:
+                sw = bool(switch(cur))
+            except Exception as e:  # noqa: BLE001
+                log(f"switch() lỗi: {e!r}")
+        if on_tick and now - last_tick >= 30 and not sw:
+            last_tick = now
+            on_tick()
+        if not sw and min_free_gb and free_gb(cur) < min_free_gb:
+            if on_tick:
+                on_tick()
+            if free_gb(cur) < min_free_gb:
+                reason = "disk_full"
+                log(f"Đĩa còn < {min_free_gb} GB -> dừng")
+                break
+        if next_sdir and (sw or (segment_s and now - seg_t0 >= segment_s)):
+            if on_tick and not sw:
+                on_tick()
+            seg_i += 1
+            nd = next_sdir(seg_i)
+            nmeta = new_meta(nd, seg_i)
+            nmeta["camera"] = cam_info
+            write_meta(nd, nmeta)
+            cam.rotate(nd)
+            if pico:
+                pico.rotate(nd)
+            th = threading.Thread(target=_finalize, args=(cur, meta, cam, pico, "storage" if sw else "segment", log), daemon=True)
+            th.start()
+            finishers.append(th)
+            cur, meta, seg_t0 = nd, nmeta, now
+        if k % 5 == 0:   # đẩy dữ liệu xuống đĩa mỗi ~10 s: mất điện đột ngột chỉ mất vài giây cuối
+            cam.sync = True
+            if pico:
+                pico.sync = True
+
+    LIVE["stats"] = None
+    cam.stop = True
+    cam.join(3)
+    cap.close()
+    if pico:
+        pico.stop = True
+        pico.join(3)
+    for th in finishers:
+        th.join(30)
+    _finalize(cur, meta, cam, pico, reason, log, wait_s=3.0)
+    return reason
+
+
+def recover(sdir):
+    """Phiên bị mất điện giữa chừng (meta.json status=recording): giải mã lại pico.bin, đánh dấu recovered."""
+    mp = os.path.join(sdir, "meta.json")
+    meta = json.load(open(mp)) if os.path.exists(mp) else {"session": sdir}
+    if os.path.exists(os.path.join(sdir, "frames.csv")):
+        with open(os.path.join(sdir, "frames.csv")) as f:
+            meta["frames"] = max(0, sum(1 for _ in f) - 1)
+    if os.path.exists(os.path.join(sdir, "pico.bin")):
+        meta["pico_decoded"] = decode_session(sdir)
+    meta["status"] = "recovered"
+    write_meta(sdir, meta)
+    return meta
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Ghi camera + Pico trên TV box")
+    ap.add_argument("--video", default="/dev/video1")
+    ap.add_argument("--pico", default="/dev/pico", help="udev symlink từ setup_armbian.sh (hoặc /dev/ttyACM0)")
+    ap.add_argument("--size", default="1280x480")
+    ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--out", default=os.path.expanduser("~/recordings"))
+    ap.add_argument("--duration", type=float, default=0, help="giây, 0 = tới khi Ctrl-C")
+    ap.add_argument("--segment", type=float, default=0, help="giây mỗi đoạn (nối liền, không hở); 0 = 1 đoạn")
+    ap.add_argument("--no-pico", action="store_true")
+    ap.add_argument("--recover", metavar="SESSION_DIR", help="giải mã lại phiên bị mất điện giữa chừng rồi thoát")
+    a = ap.parse_args()
+    if a.recover:
+        print(recover(a.recover).get("pico_decoded"))
+        return
+
+    disable_autosuspend()
+    stopping = threading.Event()
+    signal.signal(signal.SIGINT, lambda *_: stopping.set())
+    signal.signal(signal.SIGTERM, lambda *_: stopping.set())
+    sdir = os.path.join(a.out, datetime.now().strftime("%Y%m%d_%H%M%S"))
+    nxt = None
+    if a.segment:
+        base, sdir = sdir, os.path.join(sdir, "seg000")
+        nxt = lambda i: os.path.join(base, f"seg{i:03d}")  # noqa: E731
+    record(sdir, a.video, a.size, a.fps, None if a.no_pico else a.pico, a.duration, stopping,
+           log=lambda *x: print(*x, flush=True), segment_s=a.segment, next_sdir=nxt)
+
+
+if __name__ == "__main__":
+    main()

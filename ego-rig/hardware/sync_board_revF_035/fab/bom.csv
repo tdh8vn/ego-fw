@@ -1,0 +1,9 @@
+Refs,Qty,Value,Footprint
+C1,1,10uF,C_0805_2012Metric
+C2,1,100nF,C_0805_2012Metric
+J1,1,STROBE 1.25mm 2P,Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal
+J2,1,IMU 1.25mm 7P,Molex_PicoBlade_53261-0771_1x07-1MP_P1.25mm_Horizontal
+Q1,1,MMBT3904,SOT-23
+R1 R2,2,4.7k,R_0805_2012Metric
+R4,1,47k,R_0805_2012Metric
+U1,1,Raspberry Pi Pico (USB-C) on header,RaspberryPi_Pico_Common_THT

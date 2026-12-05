@@ -1,0 +1,51 @@
+SYNC BOARD rev H (2026-12-03) – MẠCH 1 LỚP, IMU HÀN THẲNG LÊN MẠCH + CHUYỂN MỨC STROBE + TỤ LỌC
+=============================================================================================
+
+Kích thước 80 x 25 mm, khoét góc như rev G, 3 lỗ M2.5 (Ø2.7) trùng lỗ camera. Đồng chỉ ở MẶT DƯỚI (mặt hướng camera).
+Khe hở đồng >= 0.5 mm, dây 0.6 mm (nguồn 0.8 mm), không via. DRC: 0 lỗi điện, 0 chỗ hở mạch.
+Pico cắm như rev G (mặt trên). Module IMU + linh kiện dán ở MẶT ĐỒNG.
+
+FILE GỬI BÊN LÀM MẠCH
+---------------------
+- sync_board_revH_1lop_gerber.zip : Gerber B_Cu, B_Mask, Edge_Cuts + file khoan PTH/NPTH.
+- ui_mach_mat_duoi_LAT_GUONG_1-1.pdf : in 1:1 để ỦI (đã lật gương). ui_mach_mat_duoi_IN_THANG_1-1.pdf : bản không lật.
+  In đúng 100 % (tắt "fit to page"), đo lại cạnh board = 80 mm trước khi ủi.
+- lap_rap_mat_tren_Pico.pdf, lap_rap_mat_dong_IMU_linh_kien.pdf : vị trí linh kiện. bom.csv, netlist.csv, .step.
+
+NỐI MẠCH
+--------
+| Module IMU | Chân Pico (số chân) | GPIO          |
+|------------|---------------------|---------------|
+| INT1       | 1                   | GP0           |
+| CS         | 2                   | GP1           |
+| SCL/SCLK   | 4                   | GP2 (SPI0 SCK)|
+| SDA/MOSI   | 5                   | GP3 (SPI0 TX) |
+| AD0/MISO   | 6                   | GP4 (SPI0 RX) |
+| GND        | đồng đổ GND         |               |
+| VCC        | 36 (3V3) + C1 10 µF + C2 100 nF |   |
+INT2 / SCX / SDX: không dùng.
+Chân 10 (GP7) nối GND: firmware nhận ra board rev H.
+
+STROBE: camera STROBE (1.8 V) -> pad STB -> R1 10k -> base Q1 (NPN); R2 10k base-GND; emitter GND;
+collector -> chân 27 (GP21) + R3 10k kéo lên 3V3.
+Cả 3 điện trở R1, R2, R3 đều là 10k 1206 (2026-12-04: R2 đổi 100k -> 10k vì bên mạch chỉ có 10k; vẫn chạy tốt:
+STROBE 1,8 V chia đôi còn 0,9 V qua 5k -> base ~50 µA, Q1 bão hòa dư). Tín hiệu bị ĐẢO (STROBE cao -> GP21 thấp), firmware 0.3.0 tự xử lý.
+Dây GND camera -> pad GND_CAM.
+
+THỨ TỰ LẮP
+----------
+1. Linh kiện dán ở mặt đồng: Q1 (chân 1 = B, 2 = E, 3 = C – kiểm lại loại mua), R1, R2, R3, C1, C2.
+2. Chân IMU: rút 7 chân khỏi thanh nhựa hàng rào đực. Cắm từng chân từ MẶT ĐỒNG xuyên lên, đầu chân bằng mặt trên phíp
+   (không được nhô lên phía Pico). Hàn chân vào pad đồng.
+3. Luồn module IMU vào 7 chân, MẶT IN CHỮ (VCC, GND...) QUAY VÀO PHÍP, mặt có chip quay ra (về phía camera).
+   Pad vuông VCC của module trùng pad vuông trên phíp. Kê module cách phíp ~1.5 mm (kẹp miếng bìa/2 lớp card),
+   hàn ở mặt chip của module, cắt chân thừa <= 0.5 mm. Tổng cao tính từ mặt đồng phải <= 4.3 mm.
+   (Tùy chọn) 2 vít nylon M2 + ống đệm 1.5 mm qua 2 lỗ Ø2.6.
+4. Đo: 5 chân tín hiệu IMU thông tới chân Pico theo bảng; VCC–GND KHÔNG thông.
+5. Pico: 2 hàng rào đực như rev G, hàn mặt đồng.
+6. Dây camera (STROBE, GND) hàn vào pad STB, GND_CAM.
+7. Nạp fw_main 0.3.0, gõ "i" + Enter: log có "co IMU, board rev H". Bật camera: strobe ~30/s như cũ.
+
+LƯU Ý: mặt sau camera ở vùng dưới module IMU phải còn trống >= 2 mm (module cao 4.3 mm trong khe 6 mm giữa camera và
+sync board). Kiểm tra linh kiện cao nhất ở mặt sau camera trước khi hàn.
+HỘP: bộ hộp rev H (như rev G nhưng bỏ 2 trụ IMU ở mặt trước; ống đệm 6 mm + 10 mm).

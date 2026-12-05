@@ -1,0 +1,25 @@
+SYNC BOARD rev H – FILE MẠCH IN (1 lớp đồng, 80 x 25 mm, có khoét góc)
+
+Bên làm mạch chọn 1 trong 3 cách, file nào cũng cùng 1 mạch:
+
+1. FILE THIẾT KẾ PCB (KiCad 10):  sync_board_revH.kicad_pcb  (+ .kicad_pro)
+   Mở bằng KiCad (miễn phí, kicad.org). Đồng ở lớp B.Cu (mặt dưới).
+
+2. GERBER (máy CNC / xưởng):  sync_board-B_Cu.gbr (đồng), sync_board-B_Mask.gbr (phủ xanh),
+   sync_board-Edge_Cuts.gbr (viền cắt), sync_board-PTH.drl + sync_board-NPTH.drl (khoan).
+   Không có lớp đồng mặt trên – mạch 1 lớp, đúng thiết kế.
+
+3. ỦI TONER / IN PHIM:  ==> DÙNG FILE  UI_TAY_A4_in_100phan_tram.pdf  (trang 1: 7 bản đã lật gương để ủi; trang 2: bản không lật)
+   In máy LASER, A4, 100 %, TẮT "fit to page". Thước trên giấy phải đúng 100 mm.
+   File khác cùng nội dung:  in 1:1, TẮT "fit to page", đo cạnh mạch = 80 mm.
+   - ui_mach_mat_duoi_LAT_GUONG_1-1.pdf  (đã lật gương, dùng để ủi)
+   - ui_mach_mat_duoi_IN_THANG_1-1.pdf   (không lật)
+   - hinh_mat_duoi_*_600dpi.png           (ảnh 600 dpi, in đúng 600 dpi là 1:1)
+   - hinh_mach_mat_dong.svg               (vector, mở được bằng Inkscape/Illustrator/CorelDraw)
+
+Lỗ: chân Pico/IMU khoan 1.0 mm; 3 lỗ bắt vít M2.5 = 2.7 mm; 2 lỗ IMU tùy chọn 2.6 mm.
+Vị trí linh kiện: lap_rap_mat_tren_Pico.pdf, lap_rap_mat_dong_IMU_linh_kien.pdf.
+
+LINH KIỆN DÁN (mặt đồng) – xem bom.csv:
+- R1, R2, R3: cả 3 đều 10k gói 1206 (chỉ cần 1 mã điện trở).
+- C1 10 µF, C2 100 nF gói 1206. Q1: NPN SOT-23 (MMBT3904 / S8050 / 2SC1815 SMD).

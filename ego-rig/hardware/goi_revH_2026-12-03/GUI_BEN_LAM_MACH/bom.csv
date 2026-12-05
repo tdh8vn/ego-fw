@@ -1,0 +1,13 @@
+Ref,Qty,Value,Goi,Ghi chu
+U1,1,Raspberry Pi Pico (ban cong USB-C),module,cam 2 hang rao duc 2.54 mm 1x20 nhu rev G (Pico cach phip 2.5 mm)
+U2,1,Module ICM-45686 V1.3 (18 x 15.1 mm),module,o MAT DONG: mat in chu quay vao phip; ke cach phip ~1.5 mm tren 7 chan duc
+Q1,1,NPN MMBT3904 hoac S8050 (ma J3Y) hoac 2SC1815 SMD,SOT-23,chan 1 = B; 2 = E; 3 = C (kiem lai datasheet loai mua)
+R1,1,10 kOhm,1206,STROBE camera -> base Q1
+R2,1,10 kOhm,1206,base Q1 -> GND (giu Q1 tat khi camera chua chay)
+R3,1,10 kOhm,1206,keo len 3V3 cho GP21 (collector Q1)
+C1,1,10 uF 10 V,1206,3V3 - GND gan IMU
+C2,1,100 nF,1206,3V3 - GND gan IMU
+-,2,Hang rao chan duc 2.54 mm 1x20,-,cho Pico
+-,1,Hang rao chan duc 2.54 mm 1x7,-,lay 7 chan cho IMU
+-,1,Day 2 soi 28-30 AWG,-,STROBE + GND tu camera toi pad STB / GND_CAM
+-,2,Vit nylon M2 + ong dem 1.5 mm (tuy chon),-,giu module IMU qua 2 lo 2.6 mm

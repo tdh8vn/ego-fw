@@ -1,0 +1,29 @@
+# /etc/ego-recorder.conf — cấu hình tự ghi khi bật box (host/autorec.py). Sửa xong: systemctl restart ego-recorder
+# Chú thích phải nằm trên dòng riêng (systemd không bỏ chú thích cuối dòng).
+# 0 = không tự ghi
+ENABLED=1
+VIDEO=/dev/video1
+PICO=/dev/pico
+# 1280x480 | 2560x720 | 3840x1080 (ảnh ghép 2 mắt); FPS 30 | 60
+SIZE=1280x480
+FPS=30
+# chia đoạn (phút) — các đoạn NỐI LIỀN, không hở khung
+SEGMENT_MIN=10
+# tự xóa khi đĩa còn trống < KEEP_FREE_GB, xóa từng đoạn cũ nhất (không bao giờ xóa đoạn đang ghi):
+#   off       không xóa
+#   offloaded chỉ xóa đoạn đã chép ra máy tính (host/offload.py đánh dấu .offloaded)
+#   always    như camera hành trình: xóa đoạn đã chép trước, hết thì xóa đoạn cũ nhất dù chưa chép
+ROTATE=always
+KEEP_FREE_GB=2.0
+# đĩa còn ít hơn (sau khi đã thử xóa theo ROTATE) -> dừng ghi
+MIN_FREE_GB=1.0
+# chờ Pico sau khi thấy camera; quá thời gian thì ghi camera không có Pico
+PICO_WAIT_S=15
+OUT=/root/recordings
+# Thẻ SD: 1 = cắm thẻ thì ghi vào thẻ (SD_MOUNT/SD_DIR), không có thẻ thì ghi OUT (eMMC). Thẻ exFAT/FAT32/ext4.
+# Tháo an toàn: ssh vào box, gõ  ego-sd eject  -> chờ "RÚT THẺ ĐƯỢC". ROTATE/KEEP_FREE_GB/MIN_FREE_GB áp dụng cho cả thẻ.
+USE_SD=1
+SD_MOUNT=/media/sd
+SD_DIR=ego-recordings
+# Trang xem góc camera trong lúc ghi: http://<IP box>:PREVIEW_PORT trên điện thoại cùng mạng (0 = tắt)
+PREVIEW_PORT=8080

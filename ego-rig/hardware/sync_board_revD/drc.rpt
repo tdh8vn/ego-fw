@@ -1,0 +1,26 @@
+** Drc report for sync_board.kicad_pcb **
+** Created on 2026-12-01T12:12:25 **
+** Report includes: Errors **
+
+** Found 2 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(101.9000 mm, 101.9000 mm): Footprint H1
+    @(129.0000 mm, 112.5000 mm): Footprint U1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(101.9000 mm, 123.1000 mm): Footprint H3
+    @(129.0000 mm, 112.5000 mm): Footprint U1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

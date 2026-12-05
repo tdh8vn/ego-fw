@@ -1,0 +1,7 @@
+# AprilGrid A3 — sinh bởi host/gen_aprilgrid.py. Đo lại cạnh tag (ô đen ngoài cùng) sau khi in
+# và sửa tagSize nếu lệch (đơn vị mét). tagSpacing là TỈ LỆ (khoảng cách / cạnh tag).
+target_type: 'aprilgrid'
+tagCols: 6
+tagRows: 4
+tagSize: 0.0460
+tagSpacing: 0.3

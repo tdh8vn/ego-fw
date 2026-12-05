@@ -1,0 +1,32 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "xem-hop-3d",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "8765",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:/projects/ego-hardware/ego-rig/hardware/enclosure"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "lay-net-camera",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "C:/projects/ego-hardware/ego-rig/host/focus_server.py",
+        "--port",
+        "8080"
+      ],
+      "env": {
+        "PYTHONIOENCODING": "utf-8"
+      },
+      "port": 8080
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+EGO-RIG – HỘP CAMERA STEREO (bản 2026-12-03) – GỬI XƯỞNG IN 3D
+================================================================
+
+Đơn vị: mm. Các file STL đều kín (watertight), không cần sửa lưới.
+
+DANH SÁCH IN
+------------
+| File                              | Số lượng | Kích thước (mm)      | Thể tích  |
+|-----------------------------------|----------|----------------------|-----------|
+| enclosure_body.stl  (thân hộp)    | 1        | 88.2 x 46.2 x 40.9   | 22.7 cm3  |
+| enclosure_lid.stl   (nắp sau)     | 1        | 87.6 x 45.6 x 9.6    |  9.9 cm3  |
+| ong_dem_6mm_10mm_x4_M2.5.stl      | 1 khay   | 32.5 x 15.5 x 10.0   |  1.1 cm3  |
+|   (4 ống cao 6 mm + 4 ống cao 10 mm, OD 5.5 / lỗ 2.9) |
+
+ban_ve_hop_kich_thuoc.pdf / .png : bản vẽ kích thước tham khảo.
+
+VẬT LIỆU & THÔNG SỐ
+-------------------
+- PETG (ưu tiên, chịu nhiệt khi để ngoài trời/trong xe) hoặc PLA. Màu đen hoặc tối (tránh lóa vào ống kính).
+- Lớp 0.2 mm (ống đệm nên 0.12–0.16 mm), 3 vòng thành, infill >= 40 %.
+- KHÔNG scale STL. Lỗ vít đã tính sẵn cho vít M2.5:
+    lỗ tự taro Ø2.2 (trụ camera, trụ IMU), lỗ xuyên nắp Ø2.8 + khoét côn đầu bằng Ø5.2.
+  Nếu máy in hay làm lỗ nhỏ đi: giữ nguyên, khách tự khoan lại – không bù lỗ.
+
+HƯỚNG ĐẶT KHI IN
+----------------
+- Thân: MIỆNG HỞ ÚP XUỐNG BÀN, mặt trước (có 2 viền mắt tròn) ngửa lên.
+  Support chỉ ở bên trong lòng hộp; mặt ngoài và 2 viền mắt phải sạch, không có support.
+- Nắp: mặt trong xuống bàn (trụ tròn Ø14 ở giữa lồi ra ngoài hướng lên), support chạm bàn.
+- Ống đệm: đứng thẳng như trong file.
+
+KIỂM TRA KHI NHẬN
+-----------------
+- 2 lỗ mắt Ø17 tròn, sạch bavia.
+- Khe ra dây ở thành phải, sát đáy, hở ra mép sau: rộng 4.6 mm.
+- Cạnh dưới phía trước được vát 45° (6 mm) – đúng thiết kế, không phải lỗi.

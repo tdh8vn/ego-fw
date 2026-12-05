@@ -1,0 +1,65 @@
+EGO-RIG – HỘP CAMERA STEREO (rev H, bản 2026-12-05b – bỏ 2 trụ IMU mặt trước; nền 2026-12-05: hộp rộng thêm 5 mm mỗi bên + mặt trước phẳng, viền mắt in rời + cột Ø1,7 + 3 vít khóa nắp) – GỬI XƯỞNG IN 3D
+==========================================================================================================
+
+Đơn vị: mm. Các file STL đều kín (watertight), không cần sửa lưới. KHÔNG scale STL.
+
+THAY ĐỔI SO VỚI BẢN TRƯỚC (04i)
+-------------------------------
+- (05b, so với 05) BỎ 2 trụ IMU ở mặt trong mặt trước (IMU đã hàn lên sync board). Còn lại giữ nguyên.
+- Hộp rộng thêm 5 mm mỗi bên trái/phải: 88,2 -> 98,2 mm. Camera vẫn ở giữa.
+- Viền bảo vệ 2 mắt TÁCH RA IN RỜI (vong_bao_ve_mat_x2.stl): mặt trước thân giờ PHẲNG -> thân in úp mặt trước
+  xuống bàn, không cần support. Vòng Ø23, lỗ Ø19 (bằng lỗ mắt), cao 4,5 mm (cao hơn viền cũ 2 mm), dán lên mặt trước.
+  Thân sâu 33,4 + nắp 2,5 = 35,9 mm (dán vòng: 40,4 mm tính cả vòng).
+- 3 trụ khóa nắp có gân vát 45° xuống thành (để in úp mặt trước không bị treo).
+- Cột giữ camera: Ø1,8 -> Ø1,7 (lỗ trên mạch Ø2, hở 0,15 mm mỗi bên). Ống đệm giữ nguyên (lỗ 2,4).
+- Trụ khóa nắp: 4 -> 3 trụ (bỏ 1 trụ trên lệch phải):
+    * 1 trụ dưới-trái: dài 9 mm, lỗ Ø2,2 sâu 8;
+    * 2 trụ trên (trái trên Pico, phải): NGẮN 4,3 mm, lỗ Ø2,2 sâu 3,7.
+  Nắp: 3 lỗ vít + lõm đầu vít trùng 3 trụ.
+
+DANH SÁCH IN
+------------
+| File                                    | Số lượng | Kích thước (mm)      | Thể tích  |
+|-----------------------------------------|----------|----------------------|-----------|
+| enclosure_body.stl (thân, cột nhựa)     | 1        | 98.2 x 46.2 x 33.4   | 22.9 cm3  |
+| enclosure_lid.stl (nắp)                 | 1        | 97.6 x 45.6 x 9.6    | 11.6 cm3  |
+| vong_bao_ve_mat_x2.stl (2 vòng mắt)    | 1 khay   | 50.0 x 23.0 x 4.5    |  1.1 cm3  |
+  (in nằm, đáy xuống bàn, không cần support; nên in 2 khay = có 2 vòng dự phòng)
+| ong_dem_cot_6_10_17.6mm.stl             | 1 khay   | 32.5 x 25.5 x 17.6   |  1.9 cm3  |
+  (khay ống: 4 ống 6 mm + 4 ống 10 mm + 2 ống 17,6 mm, OD 5,5 / lỗ 2,4 – đã có dự phòng)
+| enclosure_body_cot_thep.stl (DỰ PHÒNG)  | 0 hoặc 1 | 98.2 x 46.2 x 33.4   | 22.7 cm3  |
+  Bản thân KHÔNG có cột nhựa, đế có lỗ Ø1,6 sâu ~11 mm để cắm que/đinh thép Ø1,5 (dán keo).
+  Chỉ in nếu cột Ø1,7 in liền bị gãy/cong.
+
+ban_ve_hop_kich_thuoc.pdf / .png : bản vẽ kích thước tham khảo.
+
+VẬT LIỆU & THÔNG SỐ
+-------------------
+- PETG (ưu tiên, dẻo – cột Ø1,7 ít gãy hơn PLA) hoặc PLA. Màu đen hoặc tối.
+- Lớp 0.12–0.16 mm cho thân (cột mảnh) và ống đệm; nắp 0.2 mm được. 3 vòng thành, infill >= 40 %.
+- Cột Ø1,7 dài ~19 mm: phải in đặc, chậm (bật "slow down for small layers"/làm mát tối đa), không gãy/thiếu đầu.
+
+HƯỚNG ĐẶT KHI IN
+----------------
+- Thân: MẶT TRƯỚC (phẳng, có 2 lỗ mắt) ÚP XUỐNG BÀN, miệng hở ngửa lên. KHÔNG cần support: 4 đế + 4 cột Ø1,7;
+  3 trụ khóa nắp có gân 45° dưới chân; khe thoát nhiệt ở thành trên là cầu ngang
+  2 mm (bật bridge). Cạnh dưới-trước vát 45° nằm sát bàn – bình thường. Nên dùng brim nếu bám bàn kém.
+- Nắp: mặt trong (có gờ 3 mm + trụ tròn) xuống bàn, support chạm bàn. Gờ phải thẳng, không cong vênh.
+- Ống đệm: đứng thẳng như trong file.
+
+LẮP RÁP (để người lắp biết, không phải việc của xưởng)
+------------------------------------------------------
+Dán 2 vòng bảo vệ mắt lên mặt trước, đồng tâm lỗ mắt (keo CA/keo 2 thành phần; căn bằng cách cắm tạm vật tròn
+Ø19 qua vòng vào lỗ mắt). Camera xỏ 4 cột -> ống 6 mm -> sync board -> ống 10 mm (góc khoét: 1 ống 17,6 mm) -> đóng nắp (gờ cắm khít)
+-> bắt 3 vít M2.5 tự taro từ mặt sau nắp: 1 vít dài 8–10 mm ở trụ dưới + 2 vít dài 6 mm ở 2 trụ ngắn trên (vít dài hơn sẽ chọc vào Pico/linh kiện). Không siết quá tay (ren nhựa).
+
+KIỂM TRA KHI NHẬN
+-----------------
+- Mặt trước phẳng (không còn viền liền thân); 2 vòng rời Ø23/Ø19 cao 4,5, đáy phẳng.
+- 2 lỗ mắt Ø19 tròn, sạch bavia.
+- 4 cột Ø1,7 thẳng, đủ dài, lọt lỗ Ø2 trên mạch (không lọt: chà nhẹ/khoan lỗ mạch Ø2,1); 4 đế bị xén vát 1 bên (chừa đế ống kính camera) – đúng thiết kế.
+- (bản 05b) KHÔNG còn 2 trụ IMU ở mặt trước – IMU đã nằm trên sync board, mặt trong giữa 2 mắt phẳng là đúng.
+- 3 trụ khóa: 1 dưới-trái dài 9 (lỗ Ø2,2 sâu 8), 2 trên ngắn 4,3 (lỗ sâu 3,7); nắp có 3 lỗ Ø2,8 + lõm đầu vít trùng 3 trụ.
+- Nắp cắm vào miệng thân phải vừa, hơi khít (khe 0,35 mm mỗi bên). Lỏng: dán 1 vòng băng keo mỏng quanh gờ; chặt: chà nhám gờ.
+- Khe ra dây ở thành phải, sát đáy, hở ra mép sau: rộng 4.6 mm.
+- Cạnh dưới phía trước vát 45° (6 mm) – đúng thiết kế.

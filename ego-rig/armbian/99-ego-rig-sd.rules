@@ -1,0 +1,3 @@
+# Thẻ SD ở khe SD của box (mmc1 = d0072000.mmc): cắm -> ego-sd@<dev>.service gắn vào /media/sd.
+# Rút thẻ -> thiết bị mất -> systemd dừng service (BindsTo) -> tháo gắn. Recorder tự chuyển sang eMMC.
+ACTION=="add|change", SUBSYSTEM=="block", ENV{ID_PATH}=="platform-d0072000.mmc", ENV{ID_FS_USAGE}=="filesystem", TAG+="systemd", ENV{SYSTEMD_WANTS}+="ego-sd@%k.service"

@@ -1,0 +1,11 @@
+# Thông số nhiễu IMU cho kalibr_calibrate_imu_camera (ICM-45686, Low-Noise, ODR 400 Hz).
+# GIÁ TRỊ KHỞI ĐẦU (ước lượng): mật độ nhiễu lấy từ datasheet (gyro ~0,0038 °/s/√Hz, accel ~70 µg/√Hz — kiểm lại
+# datasheet) rồi nhân ~3–5 cho các hiệu ứng chưa mô hình; random walk theo mức MEMS tiêu dùng thông thường.
+# Chính xác hơn: ghi rig ĐỨNG YÊN 2–3 giờ, chạy Allan variance (vd. allan_variance_ros) rồi thay các số dưới đây.
+rostopic: /imu0
+update_rate: 400.0                  # Hz (thực đo ~398,8 Hz; Kalibr dùng timestamp từng mẫu)
+
+accelerometer_noise_density: 2.0e-3 # [m/s^2/sqrt(Hz)]
+accelerometer_random_walk: 4.0e-4   # [m/s^3/sqrt(Hz)]
+gyroscope_noise_density: 2.0e-4     # [rad/s/sqrt(Hz)]
+gyroscope_random_walk: 4.0e-6       # [rad/s^2/sqrt(Hz)]

@@ -1,0 +1,4 @@
+pyserial>=3.5
+numpy>=1.24
+opencv-python>=4.8 ; platform_system == "Windows"
+# Trên Armbian dùng gói hệ thống: apt install python3-opencv (nhẹ hơn, có sẵn V4L2)

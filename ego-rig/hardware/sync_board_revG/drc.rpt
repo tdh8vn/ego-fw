@@ -1,0 +1,69 @@
+** Drc report for sync_board.kicad_pcb **
+** Created on 2026-12-01T15:45:02 **
+** Report includes: Errors, Warnings **
+
+** Found 13 DRC violations **
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(101.9000 mm, 101.9000 mm): Footprint H1
+    @(153.6300 mm, 103.6100 mm): Footprint U1
+[npth_inside_courtyard]: NPTH inside courtyard
+    Local override; error
+    @(101.9000 mm, 101.9000 mm): NPTH pad of H1
+    @(153.6300 mm, 103.6100 mm): Footprint U1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; error
+    @(153.6300 mm, 103.6100 mm): Footprint U1
+    @(101.9000 mm, 123.1000 mm): Footprint H3
+[npth_inside_courtyard]: NPTH inside courtyard
+    Local override; error
+    @(101.9000 mm, 123.1000 mm): NPTH pad of H3
+    @(153.6300 mm, 103.6100 mm): Footprint U1
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(155.0000 mm, 125.0000 mm): Segment on Edge.Cuts
+    @(104.7350 mm, 124.2475 mm): Reference field of U1
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(155.0000 mm, 104.5000 mm): Segment on Edge.Cuts
+    @(103.9530 mm, 122.7700 mm): Segment of U1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(180.0000 mm, 104.5000 mm): Segment on Edge.Cuts
+    @(155.1100 mm, 102.5000 mm): Segment of U1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(155.0000 mm, 104.5000 mm): Segment on Edge.Cuts
+    @(155.1100 mm, 104.9900 mm): Segment of U1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(155.0000 mm, 104.5000 mm): Segment on Edge.Cuts
+    @(155.1100 mm, 120.0100 mm): Segment of U1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(155.0000 mm, 104.5000 mm): Segment on Edge.Cuts
+    @(155.5900 mm, 108.6000 mm): Segment of U1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(155.0000 mm, 104.5000 mm): Segment on Edge.Cuts
+    @(155.5900 mm, 116.4000 mm): Segment of U1 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(155.0000 mm, 104.5000 mm): Segment on Edge.Cuts
+    @(154.5000 mm, 122.5000 mm): Arc of U1 on F.Silkscreen
+[lib_footprint_issues]: The current configuration does not include the footprint library 'ego'
+    Local override; warning
+    @(125.6900 mm, 113.0000 mm): Footprint R1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

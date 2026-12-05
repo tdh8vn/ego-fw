@@ -1,0 +1,20 @@
+Refs,Qty,Value,Footprint
+C1 C4 C8,3,10uF,C_0805_2012Metric
+C2 C5 C7,3,100nF,C_0603_1608Metric
+C6,1,10uF,C_0603_1608Metric
+F1,1,PTC 0.75A,Fuse_1206_3216Metric
+J1,1,STROBE 1.25mm 2P,Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal
+J2,1,IMU 1.25mm 7P,Molex_PicoBlade_53261-0771_1x07-1MP_P1.25mm_Horizontal
+J3,1,CAM USB 1.25mm 5P,Molex_PicoBlade_53261-0571_1x05-1MP_P1.25mm_Horizontal
+J4,1,USB-C 16P,USB_C_Receptacle_HRO_TYPE-C-31-M-12
+Q1,1,MMBT3904,SOT-23
+R1 R2,2,4.7k,R_0603_1608Metric
+R10 R8 R9,3,10k,R_0603_1608Metric
+R11,1,56k,R_0603_1608Metric
+R4,1,47k,R_0603_1608Metric
+R5 R6,2,5.1k,R_0603_1608Metric
+R7,1,2.7k 1%,R_0603_1608Metric
+U1,1,Raspberry Pi Pico,RaspberryPi_Pico_SMD
+U3,1,USBLC6-2SC6,SOT-23-6
+U4,1,FE1.1s,SSOP-28_3.9x9.9mm_P0.635mm
+Y1,1,12MHz,Crystal_SMD_5032-2Pin_5.0x3.2mm
