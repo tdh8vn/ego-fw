@@ -20,7 +20,7 @@ lf() { sed 's/\r$//' "$1" > "$2"; }   # box cần LF
 for f in recorder.py autorec.py live_view.py v4l2cap.py pico_proto.py pico_dump.py align.py export_kalibr.py; do
   lf "$ROOT/host/$f" "$STAGE/host/$f"
 done
-for f in install_recorder.sh ego-recorder.conf ego-recorder.service ego-sd ego-sd@.service 99-ego-rig-sd.rules \
+for f in install_recorder.sh ego-recorder.conf ego-recorder.service ego-sd ego-sd@.service 99-ego-rig-sd.rules 99-ego-rig-cam.rules \
          99-ego-rig-pico.rules build_wifi_8189fs.sh rtl8189fs-ophub-cfg80211.patch check_box.sh; do
   lf "$ROOT/armbian/$f" "$STAGE/armbian/$f"
 done

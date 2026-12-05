@@ -1,0 +1,1051 @@
+importing libraries
+Initializing cam0:
+	Camera model:	  pinhole-equi
+	Dataset:          cam2_stereo.bag
+	Topic:            /cam0/image_raw
+	Number of images: 753
+Extracting calibration target corners
+  Progress 21 / 753 	 Time remaining: 1m 4s                    Progress 69 / 753 	 Time remaining: 45s                    Progress 118 / 753 	 Time remaining: 27s                    Progress 168 / 753 	 Time remaining: 19s                    Progress 221 / 753 	 Time remaining: 14s                    Progress 272 / 753 	 Time remaining: 11s                    Progress 325 / 753 	 Time remaining: 9s                    Progress 375 / 753 	 Time remaining: 7s                    Progress 427 / 753 	 Time remaining: 6s                    Progress 478 / 753 	 Time remaining: 4s                    Progress 527 / 753 	 Time remaining: 3s                    Progress 582 / 753 	 Time remaining: 2s                    Progress 632 / 753 	 Time remaining: 1s                    Progress 707 / 753 	 Time remaining: 0s                    Extracted corners for 652 images (of 753 images)                              
+	Projection initialized to: [275.42939052 277.36995737 289.11742738 231.7212812 ]
+	Distortion initialized to: [ 0.41576611  0.14400719 -0.13873042  0.0779014 ]
+Initializing cam1:
+	Camera model:	  pinhole-equi
+	Dataset:          cam2_stereo.bag
+	Topic:            /cam1/image_raw
+	Number of images: 753
+Extracting calibration target corners
+  Progress 25 / 753 	 Time remaining: 55s                    Progress 76 / 753 	 Time remaining: 21s                    Progress 125 / 753 	 Time remaining: 14s                    Progress 181 / 753 	 Time remaining: 10s                    Progress 233 / 753 	 Time remaining: 8s                    Progress 286 / 753 	 Time remaining: 7s                    Progress 333 / 753 	 Time remaining: 6s                    Progress 388 / 753 	 Time remaining: 5s                    Progress 432 / 753 	 Time remaining: 4s                    Progress 484 / 753 	 Time remaining: 3s                    Progress 538 / 753 	 Time remaining: 2s                    Progress 590 / 753 	 Time remaining: 2s                    Progress 642 / 753 	 Time remaining: 1s                    Progress 747 / 753 	 Time remaining: 0s                    Extracted corners for 652 images (of 753 images)                              
+	Projection initialized to: [274.56500443 276.53365386 326.92593774 219.59809292]
+	Distortion initialized to: [ 0.41062116  0.15836061 -0.1641453   0.09363159]
+initializing initial guesses
+	 initializing camera pair (0,1)...  
+initialized baseline between cam0 and cam1 to:
+[[ 0.99999971  0.00033678  0.00069008 -0.05894755]
+ [-0.00034431  0.99994007  0.01094221  0.0007501 ]
+ [-0.00068635 -0.01094244  0.99993989  0.00074362]
+ [ 0.          0.          0.          1.        ]]
+initialized cam0 to:
+	 projection cam0: [274.02592207 275.79030898 289.35096397 232.02756728]
+	 distortion cam0: [ 0.40561882  0.16548595 -0.16648274  0.09019546]
+initialized cam1 to:
+	 projection cam1: [274.60331042 276.69268848 326.72298112 219.25323003]
+	 distortion cam1: [ 0.41171382  0.15293805 -0.15446591  0.08825483]
+initializing calibrator
+starting calibration...
+  Progress 1 / 664 	 Time remaining: 6s                    Progress 2 / 664 	 Time remaining: 7s                    Progress 3 / 664 	 Time remaining: 7s                    Progress 4 / 664 	 Time remaining: 8s                    Progress 5 / 664 	 Time remaining: 9s                    Progress 6 / 664 	 Time remaining: 9s                    Progress 7 / 664 	 Time remaining: 9s                    Progress 8 / 664 	 Time remaining: 10s                    Progress 9 / 664 	 Time remaining: 10s                    Progress 10 / 664 	 Time remaining: 10s                    Progress 11 / 664 	 Time remaining: 11s                    Progress 12 / 664 	 Time remaining: 11s                    Progress 13 / 664 	 Time remaining: 11s                    Progress 14 / 664 	 Time remaining: 12s                    Progress 15 / 664 	 Time remaining: 12s                    Progress 16 / 664 	 Time remaining: 12s                    Progress 17 / 664 	 Time remaining: 13s                    Progress 18 / 664 	 Time remaining: 13s                    Progress 19 / 664 	 Time remaining: 14s                    Progress 20 / 664 	 Time remaining: 14s                    Progress 21 / 664 	 Time remaining: 15s                    Progress 22 / 664 	 Time remaining: 15s                    Progress 23 / 664 	 Time remaining: 15s                    Progress 24 / 664 	 Time remaining: 16s                    Progress 25 / 664 	 Time remaining: 16s                  
+------------------------------------------------------------------
+
+Processed 26 of 664 views with 26 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.39980464  0.17703256 -0.17664594  0.09396912] +- [0.02083132 0.07571547 0.11474192 0.05913462]
+    projection: [272.28194965 273.98580998 289.79498851 231.53505788] +- [0.38698758 0.39075251 0.17528916 0.17028733]
+    reprojection error: [0.000166, 0.000032] +- [0.345298, 0.339569]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40691718  0.16462157 -0.16971823  0.097523  ] +- [0.02286033 0.08712799 0.14031845 0.07755085]
+    projection: [272.87699659 274.94208163 327.48042652 219.04300354] +- [0.38017683 0.38114899 0.17451323 0.1686558 ]
+    reprojection error: [-0.000228, -0.000001] +- [0.285415, 0.248735]
+
+baseline T_1_0:
+    q: [ 0.00538656 -0.00007967  0.00020543  0.99998547] +- [0.00051146 0.00047402 0.00019895]
+    t: [-0.05929483  0.00036069  0.00086879] +- [0.00060563 0.00055946 0.00108594]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 26 / 664 	 Time remaining: 17s                    Progress 27 / 664 	 Time remaining: 17s                    Progress 28 / 664 	 Time remaining: 17s                    Progress 29 / 664 	 Time remaining: 18s                    Progress 30 / 664 	 Time remaining: 19s                    Progress 31 / 664 	 Time remaining: 19s                    Progress 32 / 664 	 Time remaining: 19s                    Progress 33 / 664 	 Time remaining: 19s                    Progress 34 / 664 	 Time remaining: 20s                    Progress 35 / 664 	 Time remaining: 20s                    Progress 36 / 664 	 Time remaining: 20s                    Progress 37 / 664 	 Time remaining: 21s                    Progress 38 / 664 	 Time remaining: 21s                    Progress 39 / 664 	 Time remaining: 22s                    Progress 40 / 664 	 Time remaining: 22s                    Progress 41 / 664 	 Time remaining: 23s                    Progress 42 / 664 	 Time remaining: 23s                    Progress 43 / 664 	 Time remaining: 23s                    Progress 44 / 664 	 Time remaining: 23s                  
+
+Filtering outliers in all batches...
+  Progress 1 / 41 	 Time remaining: 6s                    Progress 2 / 41 	 Time remaining: 8s                    Progress 3 / 41 	 Time remaining: 7s                    Progress 4 / 41 	 Time remaining: 7s                    Progress 5 / 41 	 Time remaining: 5s                    Progress 6 / 41 	 Time remaining: 5s                    Progress 7 / 41 	 Time remaining: 5s                    Progress 8 / 41 	 Time remaining: 5s                    Progress 9 / 41 	 Time remaining: 4s                    Progress 10 / 41 	 Time remaining: 4s                    Progress 11 / 41 	 Time remaining: 4s                    Progress 12 / 41 	 Time remaining: 4s                    Progress 13 / 41 	 Time remaining: 4s                    Progress 14 / 41 	 Time remaining: 4s                    Progress 15 / 41 	 Time remaining: 4s                    Progress 16 / 41 	 Time remaining: 4s                    Progress 17 / 41 	 Time remaining: 3s                    Progress 18 / 41 	 Time remaining: 3s                    Progress 19 / 41 	 Time remaining: 3s                    Progress 20 / 41 	 Time remaining: 3s                    Progress 21 / 41 	 Time remaining: 3s                    Progress 22 / 41 	 Time remaining: 2s                    Progress 23 / 41 	 Time remaining: 2s                    Progress 24 / 41 	 Time remaining: 2s                    Progress 25 / 41 	 Time remaining: 2s                    Progress 26 / 41 	 Time remaining: 2s                    Progress 27 / 41 	 Time remaining: 2s                    Progress 28 / 41 	 Time remaining: 2s                    Progress 29 / 41 	 Time remaining: 1s                    Progress 30 / 41 	 Time remaining: 1s                    Progress 31 / 41 	 Time remaining: 1s                    Progress 32 / 41 	 Time remaining: 1s                    Progress 33 / 41 	 Time remaining: 1s                    Progress 34 / 41 	 Time remaining: 1s                    Progress 35 / 41 	 Time remaining: 0s                    Progress 36 / 41 	 Time remaining: 0s                    Progress 37 / 41 	 Time remaining: 0s                    Progress 38 / 41 	 Time remaining: 0s                    Progress 39 / 41 	 Time remaining: 0s                    Progress 40 / 41 	 Time remaining: 0s                    Progress 41 / 41 	 Time remaining:                     Progress 45 / 664 	 Time remaining: 1m 43s                    Progress 46 / 664 	 Time remaining: 1m 42s                    Progress 47 / 664 	 Time remaining: 1m 40s                    Progress 48 / 664 	 Time remaining: 1m 39s                    Progress 49 / 664 	 Time remaining: 1m 37s                    Progress 50 / 664 	 Time remaining: 1m 36s                  
+------------------------------------------------------------------
+
+Processed 51 of 664 views with 40 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40101926  0.17531684 -0.1757697   0.09259618] +- [0.01651585 0.05953787 0.09092613 0.04741964]
+    projection: [274.10910922 275.76212377 289.27858859 231.74465106] +- [0.29938134 0.30190273 0.2317728  0.53154489]
+    reprojection error: [0.000040, 0.000002] +- [0.270457, 0.242874]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40636524  0.16497858 -0.16632929  0.09205221] +- [0.01812634 0.06713929 0.10659227 0.05834086]
+    projection: [274.77842829 276.81517481 326.80980941 219.05191113] +- [0.29494421 0.29716507 0.23538321 0.53543434]
+    reprojection error: [-0.000039, -0.000001] +- [0.256318, 0.254169]
+
+baseline T_1_0:
+    q: [ 0.00554976 -0.00020551  0.00011827  0.99998457] +- [0.00039241 0.00037019 0.00015378]
+    t: [-0.05916195  0.00051401  0.00094215] +- [0.00042163 0.00036672 0.00073293]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 51 / 664 	 Time remaining: 1m 37s                    Progress 52 / 664 	 Time remaining: 1m 36s                    Progress 53 / 664 	 Time remaining: 1m 36s                    Progress 54 / 664 	 Time remaining: 1m 35s                    Progress 55 / 664 	 Time remaining: 1m 36s                    Progress 56 / 664 	 Time remaining: 1m 36s                    Progress 57 / 664 	 Time remaining: 1m 36s                    Progress 58 / 664 	 Time remaining: 1m 37s                    Progress 59 / 664 	 Time remaining: 1m 36s                    Progress 60 / 664 	 Time remaining: 1m 35s                    Progress 61 / 664 	 Time remaining: 1m 34s                    Progress 62 / 664 	 Time remaining: 1m 33s                    Progress 63 / 664 	 Time remaining: 1m 32s                    Progress 64 / 664 	 Time remaining: 1m 33s                    Progress 65 / 664 	 Time remaining: 1m 34s                    Progress 66 / 664 	 Time remaining: 1m 35s                    Progress 67 / 664 	 Time remaining: 1m 34s                    Progress 68 / 664 	 Time remaining: 1m 34s                    Progress 69 / 664 	 Time remaining: 1m 33s                    Progress 70 / 664 	 Time remaining: 1m 34s                    Progress 71 / 664 	 Time remaining: 1m 35s                    Progress 72 / 664 	 Time remaining: 1m 36s                    Progress 73 / 664 	 Time remaining: 1m 36s                    Progress 74 / 664 	 Time remaining: 1m 35s                    Progress 75 / 664 	 Time remaining: 1m 34s                  
+------------------------------------------------------------------
+
+Processed 76 of 664 views with 54 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40394965  0.1729717  -0.17991035  0.09736696] +- [0.01441427 0.05027193 0.07527663 0.03864605]
+    projection: [274.0251542  275.77174825 289.36035117 231.54553119] +- [0.26131677 0.26621982 0.10336071 0.09986405]
+    reprojection error: [0.000008, 0.000001] +- [0.273229, 0.246602]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40721226  0.1643295  -0.16789697  0.09361496] +- [0.01624554 0.05870651 0.09230007 0.05025244]
+    projection: [274.78957966 276.82902709 326.81026434 218.66276594] +- [0.2605872  0.25919309 0.11142855 0.09993349]
+    reprojection error: [-0.000019, 0.000002] +- [0.258759, 0.251755]
+
+baseline T_1_0:
+    q: [ 0.00565142 -0.00024684  0.0001891   0.99998398] +- [0.00032601 0.00029383 0.00011938]
+    t: [-0.05901813  0.00073544  0.00086126] +- [0.00032816 0.00028846 0.00057898]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 76 / 664 	 Time remaining: 1m 36s                    Progress 77 / 664 	 Time remaining: 1m 36s                    Progress 78 / 664 	 Time remaining: 1m 35s                    Progress 79 / 664 	 Time remaining: 1m 34s                    Progress 80 / 664 	 Time remaining: 1m 34s                    Progress 81 / 664 	 Time remaining: 1m 33s                    Progress 82 / 664 	 Time remaining: 1m 32s                    Progress 83 / 664 	 Time remaining: 1m 31s                    Progress 84 / 664 	 Time remaining: 1m 31s                    Progress 85 / 664 	 Time remaining: 1m 30s                    Progress 86 / 664 	 Time remaining: 1m 30s                    Progress 87 / 664 	 Time remaining: 1m 30s                    Progress 88 / 664 	 Time remaining: 1m 30s                    Progress 89 / 664 	 Time remaining: 1m 29s                    Progress 90 / 664 	 Time remaining: 1m 29s                    Progress 91 / 664 	 Time remaining: 1m 29s                    Progress 92 / 664 	 Time remaining: 1m 28s                    Progress 93 / 664 	 Time remaining: 1m 28s                    Progress 94 / 664 	 Time remaining: 1m 27s                    Progress 95 / 664 	 Time remaining: 1m 29s                    Progress 96 / 664 	 Time remaining: 1m 28s                    Progress 97 / 664 	 Time remaining: 1m 28s                    Progress 98 / 664 	 Time remaining: 1m 40s                    Progress 99 / 664 	 Time remaining: 1m 40s                    Progress 100 / 664 	 Time remaining: 1m 40s                  
+------------------------------------------------------------------
+
+Processed 101 of 664 views with 59 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40391317  0.17271487 -0.18070505  0.09815557] +- [0.01346114 0.04721372 0.07076513 0.03629736]
+    projection: [273.46691549 275.21329981 289.58193204 231.70950854] +- [0.24753372 0.25093159 0.13858982 0.37541303]
+    reprojection error: [-0.000028, 0.000018] +- [0.272807, 0.245320]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40753023  0.16409356 -0.16900274  0.09432428] +- [0.01478741 0.05281943 0.08178131 0.04376306]
+    projection: [274.20497968 276.24810502 327.01916739 218.81137663] +- [0.24703121 0.24762063 0.14362251 0.37213453]
+    reprojection error: [0.000024, -0.000013] +- [0.260281, 0.251682]
+
+baseline T_1_0:
+    q: [ 0.00564278 -0.00019681  0.00018997  0.99998404] +- [0.00031022 0.00028118 0.00011587]
+    t: [-0.05892711  0.00079798  0.00086052] +- [0.00031387 0.00027624 0.00055844]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 101 / 664 	 Time remaining: 1m 40s                    Progress 102 / 664 	 Time remaining: 1m 40s                    Progress 103 / 664 	 Time remaining: 1m 39s                    Progress 104 / 664 	 Time remaining: 1m 39s                    Progress 105 / 664 	 Time remaining: 1m 38s                    Progress 106 / 664 	 Time remaining: 1m 39s                    Progress 107 / 664 	 Time remaining: 1m 38s                    Progress 108 / 664 	 Time remaining: 1m 39s                    Progress 109 / 664 	 Time remaining: 1m 39s                    Progress 110 / 664 	 Time remaining: 1m 38s                    Progress 111 / 664 	 Time remaining: 1m 39s                    Progress 112 / 664 	 Time remaining: 1m 39s                    Progress 113 / 664 	 Time remaining: 1m 38s                    Progress 114 / 664 	 Time remaining: 1m 38s                    Progress 115 / 664 	 Time remaining: 1m 37s                    Progress 116 / 664 	 Time remaining: 1m 38s                    Progress 117 / 664 	 Time remaining: 1m 37s                    Progress 118 / 664 	 Time remaining: 1m 37s                    Progress 119 / 664 	 Time remaining: 1m 37s                    Progress 120 / 664 	 Time remaining: 1m 38s                    Progress 121 / 664 	 Time remaining: 1m 37s                    Progress 122 / 664 	 Time remaining: 1m 37s                    Progress 123 / 664 	 Time remaining: 1m 37s                    Progress 124 / 664 	 Time remaining: 1m 37s                    Progress 125 / 664 	 Time remaining: 1m 37s                  
+------------------------------------------------------------------
+
+Processed 126 of 664 views with 65 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40257202  0.17252856 -0.18073458  0.09790586] +- [0.01283945 0.04498748 0.06731232 0.03448395]
+    projection: [272.89309529 274.64947765 289.42784114 231.78811119] +- [0.23456194 0.238159   0.13254531 0.35190734]
+    reprojection error: [-0.000019, 0.000010] +- [0.273864, 0.247140]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40641804  0.16380812 -0.16901319  0.0939968 ] +- [0.01420881 0.0506252  0.07824177 0.04182972]
+    projection: [273.64513002 275.70290006 326.93333607 218.87665448] +- [0.23234616 0.23338231 0.13873988 0.34924633]
+    reprojection error: [0.000016, -0.000008] +- [0.263892, 0.253719]
+
+baseline T_1_0:
+    q: [ 0.00566659 -0.00009453  0.00018801  0.99998392] +- [0.00029739 0.00027346 0.00011244]
+    t: [-0.05895126  0.00080674  0.00092812] +- [0.00029923 0.00025842 0.00050264]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 126 / 664 	 Time remaining: 1m 37s                    Progress 127 / 664 	 Time remaining: 1m 36s                    Progress 128 / 664 	 Time remaining: 1m 36s                    Progress 129 / 664 	 Time remaining: 1m 36s                    Progress 130 / 664 	 Time remaining: 1m 35s                    Progress 131 / 664 	 Time remaining: 1m 35s                    Progress 132 / 664 	 Time remaining: 1m 35s                    Progress 133 / 664 	 Time remaining: 1m 36s                    Progress 134 / 664 	 Time remaining: 1m 36s                    Progress 135 / 664 	 Time remaining: 1m 35s                    Progress 136 / 664 	 Time remaining: 1m 36s                    Progress 137 / 664 	 Time remaining: 1m 36s                    Progress 138 / 664 	 Time remaining: 1m 35s                    Progress 139 / 664 	 Time remaining: 1m 35s                    Progress 140 / 664 	 Time remaining: 1m 35s                    Progress 141 / 664 	 Time remaining: 1m 34s                    Progress 142 / 664 	 Time remaining: 1m 34s                    Progress 143 / 664 	 Time remaining: 1m 33s                    Progress 144 / 664 	 Time remaining: 1m 33s                    Progress 145 / 664 	 Time remaining: 1m 34s                    Progress 146 / 664 	 Time remaining: 1m 33s                    Progress 147 / 664 	 Time remaining: 1m 33s                    Progress 148 / 664 	 Time remaining: 1m 33s                    Progress 149 / 664 	 Time remaining: 1m 32s                    Progress 150 / 664 	 Time remaining: 1m 32s                  
+------------------------------------------------------------------
+
+Processed 151 of 664 views with 71 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40030629  0.17424348 -0.17870581  0.0951658 ] +- [0.01207278 0.0420726  0.06257614 0.03185341]
+    projection: [271.90767461 273.6865654  289.52271459 231.91118465] +- [0.21818159 0.22254983 0.11864477 0.32490187]
+    reprojection error: [0.000011, -0.000000] +- [0.274615, 0.248323]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40503823  0.16384661 -0.16854087  0.09406217] +- [0.01340967 0.0475928  0.07314668 0.03885493]
+    projection: [272.62843654 274.72481726 327.03756955 219.07040008] +- [0.21503063 0.21683345 0.12492244 0.3235883 ]
+    reprojection error: [-0.000012, 0.000003] +- [0.263032, 0.252620]
+
+baseline T_1_0:
+    q: [ 0.00562692 -0.00001609  0.0001882   0.99998415] +- [0.00027393 0.00025594 0.00010518]
+    t: [-0.0588849   0.00072922  0.00086478] +- [0.00027695 0.0002431  0.00044826]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 151 / 664 	 Time remaining: 1m 32s                    Progress 152 / 664 	 Time remaining: 1m 32s                    Progress 153 / 664 	 Time remaining: 1m 32s                    Progress 154 / 664 	 Time remaining: 1m 32s                    Progress 155 / 664 	 Time remaining: 1m 32s                    Progress 156 / 664 	 Time remaining: 1m 32s                    Progress 157 / 664 	 Time remaining: 1m 31s                    Progress 158 / 664 	 Time remaining: 1m 32s                    Progress 159 / 664 	 Time remaining: 1m 31s                    Progress 160 / 664 	 Time remaining: 1m 31s                    Progress 161 / 664 	 Time remaining: 1m 31s                    Progress 162 / 664 	 Time remaining: 1m 30s                    Progress 163 / 664 	 Time remaining: 1m 31s                    Progress 164 / 664 	 Time remaining: 1m 31s                    Progress 165 / 664 	 Time remaining: 1m 30s                    Progress 166 / 664 	 Time remaining: 1m 30s                    Progress 167 / 664 	 Time remaining: 1m 30s                    Progress 168 / 664 	 Time remaining: 1m 30s                    Progress 169 / 664 	 Time remaining: 1m 30s                    Progress 170 / 664 	 Time remaining: 1m 30s                    Progress 171 / 664 	 Time remaining: 1m 29s                    Progress 172 / 664 	 Time remaining: 1m 29s                    Progress 173 / 664 	 Time remaining: 1m 30s                    Progress 174 / 664 	 Time remaining: 1m 29s                    Progress 175 / 664 	 Time remaining: 1m 29s                  
+------------------------------------------------------------------
+
+Processed 176 of 664 views with 76 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40047065  0.17401064 -0.17905052  0.0955531 ] +- [0.01166621 0.03977918 0.05816213 0.02914804]
+    projection: [271.83867263 273.6343193  289.56686617 231.89233425] +- [0.21425831 0.21878092 0.10997936 0.30590851]
+    reprojection error: [0.000012, -0.000011] +- [0.275164, 0.249104]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40482171  0.16417009 -0.16812782  0.09341152] +- [0.01305596 0.04551108 0.06904126 0.03625537]
+    projection: [272.54644223 274.65568788 327.07110611 219.04821947] +- [0.21141018 0.2128858  0.11664696 0.30288915]
+    reprojection error: [-0.000010, 0.000004] +- [0.261752, 0.251477]
+
+baseline T_1_0:
+    q: [ 0.00564902 -0.00001688  0.00020908  0.99998402] +- [0.00026195 0.00024563 0.00010014]
+    t: [-0.0588677   0.00070584  0.00082484] +- [0.00027129 0.00023807 0.00043704]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 176 / 664 	 Time remaining: 1m 29s                    Progress 177 / 664 	 Time remaining: 1m 29s                    Progress 178 / 664 	 Time remaining: 1m 28s                    Progress 179 / 664 	 Time remaining: 1m 28s                    Progress 180 / 664 	 Time remaining: 1m 28s                    Progress 181 / 664 	 Time remaining: 1m 28s                    Progress 182 / 664 	 Time remaining: 1m 28s                    Progress 183 / 664 	 Time remaining: 1m 27s                    Progress 184 / 664 	 Time remaining: 1m 27s                    Progress 185 / 664 	 Time remaining: 1m 27s                    Progress 186 / 664 	 Time remaining: 1m 26s                    Progress 187 / 664 	 Time remaining: 1m 26s                    Progress 188 / 664 	 Time remaining: 1m 26s                    Progress 189 / 664 	 Time remaining: 1m 25s                    Progress 190 / 664 	 Time remaining: 1m 25s                    Progress 191 / 664 	 Time remaining: 1m 25s                    Progress 192 / 664 	 Time remaining: 1m 24s                    Progress 193 / 664 	 Time remaining: 1m 24s                    Progress 194 / 664 	 Time remaining: 1m 24s                    Progress 195 / 664 	 Time remaining: 1m 24s                    Progress 196 / 664 	 Time remaining: 1m 24s                    Progress 197 / 664 	 Time remaining: 1m 23s                    Progress 198 / 664 	 Time remaining: 1m 23s                    Progress 199 / 664 	 Time remaining: 1m 23s                    Progress 200 / 664 	 Time remaining: 1m 22s                  
+------------------------------------------------------------------
+
+Processed 201 of 664 views with 78 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40068534  0.17391338 -0.17932873  0.09588879] +- [0.01158185 0.03931364 0.05735276 0.02870066]
+    projection: [271.77219673 273.57616994 289.54649079 231.82992985] +- [0.21261957 0.21717441 0.10687093 0.30146375]
+    reprojection error: [0.000019, 0.000001] +- [0.275307, 0.249004]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40488537  0.16421174 -0.16814054  0.09353318] +- [0.01298653 0.04511983 0.06830743 0.03580853]
+    projection: [272.51333508 274.63545143 327.06888525 218.97857391] +- [0.20964828 0.2109404  0.11297878 0.29868317]
+    reprojection error: [-0.000017, -0.000003] +- [0.261920, 0.251812]
+
+baseline T_1_0:
+    q: [0.0056437  0.00000873 0.00020544 0.99998405] +- [0.00025539 0.00023753 0.00009685]
+    t: [-0.05887022  0.00072166  0.00088073] +- [0.00026671 0.00023383 0.00042961]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 201 / 664 	 Time remaining: 1m 22s                    Progress 202 / 664 	 Time remaining: 1m 22s                    Progress 203 / 664 	 Time remaining: 1m 22s                    Progress 204 / 664 	 Time remaining: 1m 21s                    Progress 205 / 664 	 Time remaining: 1m 21s                    Progress 206 / 664 	 Time remaining: 1m 21s                    Progress 207 / 664 	 Time remaining: 1m 21s                    Progress 208 / 664 	 Time remaining: 1m 20s                    Progress 209 / 664 	 Time remaining: 1m 20s                    Progress 210 / 664 	 Time remaining: 1m 20s                    Progress 211 / 664 	 Time remaining: 1m 20s                    Progress 212 / 664 	 Time remaining: 1m 20s                    Progress 213 / 664 	 Time remaining: 1m 20s                    Progress 214 / 664 	 Time remaining: 1m 20s                    Progress 215 / 664 	 Time remaining: 1m 19s                    Progress 216 / 664 	 Time remaining: 1m 19s                    Progress 217 / 664 	 Time remaining: 1m 19s                    Progress 218 / 664 	 Time remaining: 1m 19s                    Progress 219 / 664 	 Time remaining: 1m 18s                    Progress 220 / 664 	 Time remaining: 1m 18s                    Progress 221 / 664 	 Time remaining: 1m 18s                    Progress 222 / 664 	 Time remaining: 1m 17s                    Progress 223 / 664 	 Time remaining: 1m 17s                    Progress 224 / 664 	 Time remaining: 1m 17s                    Progress 225 / 664 	 Time remaining: 1m 18s                  
+------------------------------------------------------------------
+
+Processed 226 of 664 views with 80 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.4012152   0.17364558 -0.17993283  0.0964778 ] +- [0.0114949  0.03884127 0.05647731 0.0281809 ]
+    projection: [271.77382273 273.58903128 289.53318735 231.78557808] +- [0.2113428  0.21600471 0.10430286 0.2941    ]
+    reprojection error: [-0.000003, -0.000001] +- [0.275906, 0.249571]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40525831  0.1641659  -0.16854307  0.09373782] +- [0.01292431 0.04476197 0.06763114 0.03539794]
+    projection: [272.53244427 274.65800705 327.05808627 218.94837981] +- [0.20877181 0.20987462 0.11012073 0.29122009]
+    reprojection error: [0.000003, 0.000001] +- [0.262049, 0.251575]
+
+baseline T_1_0:
+    q: [0.00563384 0.00001089 0.00021341 0.99998411] +- [0.00025125 0.00023385 0.00009505]
+    t: [-0.05886988  0.00070283  0.0009031 ] +- [0.0002643  0.00023199 0.0004249 ]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 226 / 664 	 Time remaining: 1m 18s                    Progress 227 / 664 	 Time remaining: 1m 18s                    Progress 228 / 664 	 Time remaining: 1m 17s                    Progress 229 / 664 	 Time remaining: 1m 17s                    Progress 230 / 664 	 Time remaining: 1m 17s                    Progress 231 / 664 	 Time remaining: 1m 17s                    Progress 232 / 664 	 Time remaining: 1m 17s                    Progress 233 / 664 	 Time remaining: 1m 16s                    Progress 234 / 664 	 Time remaining: 1m 16s                    Progress 235 / 664 	 Time remaining: 1m 16s                    Progress 236 / 664 	 Time remaining: 1m 16s                    Progress 237 / 664 	 Time remaining: 1m 15s                    Progress 238 / 664 	 Time remaining: 1m 15s                    Progress 239 / 664 	 Time remaining: 1m 15s                    Progress 240 / 664 	 Time remaining: 1m 15s                    Progress 241 / 664 	 Time remaining: 1m 15s                    Progress 242 / 664 	 Time remaining: 1m 15s                    Progress 243 / 664 	 Time remaining: 1m 14s                    Progress 244 / 664 	 Time remaining: 1m 14s                    Progress 245 / 664 	 Time remaining: 1m 14s                    Progress 246 / 664 	 Time remaining: 1m 14s                    Progress 247 / 664 	 Time remaining: 1m 13s                    Progress 248 / 664 	 Time remaining: 1m 13s                    Progress 249 / 664 	 Time remaining: 1m 13s                    Progress 250 / 664 	 Time remaining: 1m 13s                  
+------------------------------------------------------------------
+
+Processed 251 of 664 views with 82 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40097686  0.17368469 -0.17972842  0.09630856] +- [0.01128037 0.0382199  0.05561092 0.02774804]
+    projection: [271.76034552 273.56659295 289.57051139 231.81113406] +- [0.20808655 0.21259493 0.10219221 0.29066459]
+    reprojection error: [0.000006, -0.000001] +- [0.275467, 0.250081]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40492973  0.16424044 -0.16818746  0.09341441] +- [0.01267929 0.04405078 0.06665413 0.03491647]
+    projection: [272.52009023 274.63313347 327.09166126 218.93740692] +- [0.20567054 0.20674145 0.10818226 0.28746042]
+    reprojection error: [-0.000005, 0.000001] +- [0.261567, 0.251764]
+
+baseline T_1_0:
+    q: [0.00563906 0.00002184 0.00021006 0.99998408] +- [0.00024824 0.00023181 0.00009398]
+    t: [-0.05884716  0.00077094  0.00089049] +- [0.00025173 0.00022316 0.00041386]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 251 / 664 	 Time remaining: 1m 13s                    Progress 252 / 664 	 Time remaining: 1m 12s                    Progress 253 / 664 	 Time remaining: 1m 13s                    Progress 254 / 664 	 Time remaining: 1m 13s                    Progress 255 / 664 	 Time remaining: 1m 13s                    Progress 256 / 664 	 Time remaining: 1m 13s                    Progress 257 / 664 	 Time remaining: 1m 13s                    Progress 258 / 664 	 Time remaining: 1m 13s                    Progress 259 / 664 	 Time remaining: 1m 12s                    Progress 260 / 664 	 Time remaining: 1m 12s                    Progress 261 / 664 	 Time remaining: 1m 12s                    Progress 262 / 664 	 Time remaining: 1m 12s                    Progress 263 / 664 	 Time remaining: 1m 12s                    Progress 264 / 664 	 Time remaining: 1m 11s                    Progress 265 / 664 	 Time remaining: 1m 11s                    Progress 266 / 664 	 Time remaining: 1m 11s                    Progress 267 / 664 	 Time remaining: 1m 11s                    Progress 268 / 664 	 Time remaining: 1m 11s                    Progress 269 / 664 	 Time remaining: 1m 10s                    Progress 270 / 664 	 Time remaining: 1m 10s                    Progress 271 / 664 	 Time remaining: 1m 10s                    Progress 272 / 664 	 Time remaining: 1m 10s                    Progress 273 / 664 	 Time remaining: 1m 9s                    Progress 274 / 664 	 Time remaining: 1m 9s                    Progress 275 / 664 	 Time remaining: 1m 9s                  
+------------------------------------------------------------------
+
+Processed 276 of 664 views with 85 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.4011019   0.17370747 -0.17960487  0.09641813] +- [0.01093166 0.03678424 0.05318708 0.02637894]
+    projection: [271.84164956 273.64638163 289.60752157 231.80274267] +- [0.2032127  0.20766495 0.09821993 0.28607418]
+    reprojection error: [-0.000029, -0.000003] +- [0.275180, 0.250174]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40450273  0.16469637 -0.16722255  0.09251077] +- [0.01243057 0.04324398 0.06553413 0.03437989]
+    projection: [272.64254467 274.74616106 327.11548644 218.8710088 ] +- [0.20073821 0.20162061 0.10324796 0.28305245]
+    reprojection error: [0.000028, 0.000002] +- [0.261923, 0.251797]
+
+baseline T_1_0:
+    q: [0.00564597 0.00000997 0.00020633 0.99998404] +- [0.00024085 0.00022574 0.00009104]
+    t: [-0.05882909  0.00087238  0.00091418] +- [0.00023514 0.0002091  0.00039583]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 276 / 664 	 Time remaining: 1m 12s                    Progress 277 / 664 	 Time remaining: 1m 12s                    Progress 278 / 664 	 Time remaining: 1m 12s                    Progress 279 / 664 	 Time remaining: 1m 12s                    Progress 280 / 664 	 Time remaining: 1m 12s                    Progress 281 / 664 	 Time remaining: 1m 12s                    Progress 282 / 664 	 Time remaining: 1m 12s                    Progress 283 / 664 	 Time remaining: 1m 11s                    Progress 284 / 664 	 Time remaining: 1m 11s                    Progress 285 / 664 	 Time remaining: 1m 11s                    Progress 286 / 664 	 Time remaining: 1m 11s                    Progress 287 / 664 	 Time remaining: 1m 11s                    Progress 288 / 664 	 Time remaining: 1m 10s                    Progress 289 / 664 	 Time remaining: 1m 10s                    Progress 290 / 664 	 Time remaining: 1m 10s                    Progress 291 / 664 	 Time remaining: 1m 10s                    Progress 292 / 664 	 Time remaining: 1m 9s                    Progress 293 / 664 	 Time remaining: 1m 9s                    Progress 294 / 664 	 Time remaining: 1m 9s                    Progress 295 / 664 	 Time remaining: 1m 9s                    Progress 296 / 664 	 Time remaining: 1m 9s                    Progress 297 / 664 	 Time remaining: 1m 8s                    Progress 298 / 664 	 Time remaining: 1m 8s                    Progress 299 / 664 	 Time remaining: 1m 8s                    Progress 300 / 664 	 Time remaining: 1m 8s                  
+------------------------------------------------------------------
+
+Processed 301 of 664 views with 87 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40101763  0.17372256 -0.17944555  0.09637087] +- [0.01086809 0.03647993 0.05272515 0.02616314]
+    projection: [271.93844047 273.74766797 289.56077657 231.81402241] +- [0.20170273 0.20615604 0.09785896 0.28464264]
+    reprojection error: [-0.000004, 0.000001] +- [0.275480, 0.249895]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40462197  0.16462563 -0.16738168  0.0925335 ] +- [0.0122349  0.04208535 0.06313352 0.03279121]
+    projection: [272.71500359 274.82102659 327.04739399 218.88668538] +- [0.19972561 0.20029923 0.10334545 0.2817709 ]
+    reprojection error: [0.000004, -0.000001] +- [0.263305, 0.253585]
+
+baseline T_1_0:
+    q: [ 0.00563533 -0.00001482  0.00020258  0.9999841 ] +- [0.00023321 0.0002194  0.0000893 ]
+    t: [-0.05881825  0.0008734   0.00088561] +- [0.00023392 0.00020878 0.00039275]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 301 / 664 	 Time remaining: 1m 8s                    Progress 302 / 664 	 Time remaining: 1m 8s                    Progress 303 / 664 	 Time remaining: 1m 8s                    Progress 304 / 664 	 Time remaining: 1m 7s                    Progress 305 / 664 	 Time remaining: 1m 7s                    Progress 306 / 664 	 Time remaining: 1m 7s                    Progress 307 / 664 	 Time remaining: 1m 7s                    Progress 308 / 664 	 Time remaining: 1m 7s                    Progress 309 / 664 	 Time remaining: 1m 6s                    Progress 310 / 664 	 Time remaining: 1m 6s                    Progress 311 / 664 	 Time remaining: 1m 6s                    Progress 312 / 664 	 Time remaining: 1m 6s                    Progress 313 / 664 	 Time remaining: 1m 5s                    Progress 314 / 664 	 Time remaining: 1m 5s                    Progress 315 / 664 	 Time remaining: 1m 6s                    Progress 316 / 664 	 Time remaining: 1m 5s                    Progress 317 / 664 	 Time remaining: 1m 5s                    Progress 318 / 664 	 Time remaining: 1m 5s                    Progress 319 / 664 	 Time remaining: 1m 5s                    Progress 320 / 664 	 Time remaining: 1m 4s                    Progress 321 / 664 	 Time remaining: 1m 4s                    Progress 322 / 664 	 Time remaining: 1m 4s                    Progress 323 / 664 	 Time remaining: 1m 4s                    Progress 324 / 664 	 Time remaining: 1m 4s                    Progress 325 / 664 	 Time remaining: 1m 4s                  
+------------------------------------------------------------------
+
+Processed 326 of 664 views with 89 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40094856  0.17417242 -0.17884367  0.09579358] +- [0.01080093 0.03614972 0.05217397 0.02587048]
+    projection: [272.06280977 273.87188493 289.5254247  231.77868644] +- [0.20041206 0.20496935 0.09615667 0.28211705]
+    reprojection error: [0.000005, -0.000002] +- [0.275396, 0.250993]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40472087  0.16508691 -0.16696147  0.09174155] +- [0.01208726 0.04124664 0.06145359 0.03170689]
+    projection: [272.80442021 274.91617743 326.96250063 218.85526399] +- [0.19876904 0.19913226 0.10154779 0.2793277 ]
+    reprojection error: [-0.000004, 0.000002] +- [0.264170, 0.254205]
+
+baseline T_1_0:
+    q: [ 0.00563226 -0.00006954  0.00020166  0.99998412] +- [0.00022721 0.0002144  0.00008759]
+    t: [-0.05878639  0.00086983  0.00083864] +- [0.00023268 0.00020816 0.00038983]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 326 / 664 	 Time remaining: 1m 4s                    Progress 327 / 664 	 Time remaining: 1m 4s                    Progress 328 / 664 	 Time remaining: 1m 3s                    Progress 329 / 664 	 Time remaining: 1m 3s                    Progress 330 / 664 	 Time remaining: 1m 3s                    Progress 331 / 664 	 Time remaining: 1m 3s                    Progress 332 / 664 	 Time remaining: 1m 3s                    Progress 333 / 664 	 Time remaining: 1m 2s                    Progress 334 / 664 	 Time remaining: 1m 3s                    Progress 335 / 664 	 Time remaining: 1m 2s                    Progress 336 / 664 	 Time remaining: 1m 2s                    Progress 337 / 664 	 Time remaining: 1m 2s                    Progress 338 / 664 	 Time remaining: 1m 2s                    Progress 339 / 664 	 Time remaining: 1m 2s                    Progress 340 / 664 	 Time remaining: 1m 2s                    Progress 341 / 664 	 Time remaining: 1m 2s                    Progress 342 / 664 	 Time remaining: 1m 2s                    Progress 343 / 664 	 Time remaining: 1m 2s                    Progress 344 / 664 	 Time remaining: 1m 2s                    Progress 345 / 664 	 Time remaining: 1m 1s                    Progress 346 / 664 	 Time remaining: 1m 1s                    Progress 347 / 664 	 Time remaining: 1m 1s                    Progress 348 / 664 	 Time remaining: 1m 1s                    Progress 349 / 664 	 Time remaining: 1m 1s                    Progress 350 / 664 	 Time remaining: 1m 0s                  
+------------------------------------------------------------------
+
+Processed 351 of 664 views with 93 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40084768  0.17439201 -0.17852885  0.09538205] +- [0.01047528 0.03477698 0.04980765 0.02450813]
+    projection: [272.09539671 273.8983307  289.56320988 231.75951065] +- [0.19544169 0.20012861 0.09173159 0.273958  ]
+    reprojection error: [0.000029, 0.000003] +- [0.276226, 0.252029]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.4043701   0.1652996  -0.16639218  0.09125968] +- [0.01186372 0.040484   0.06034143 0.03114941]
+    projection: [272.85653403 274.9453423  326.97046834 218.78657971] +- [0.19438885 0.19446113 0.09663426 0.27077695]
+    reprojection error: [-0.000028, -0.000002] +- [0.264400, 0.254794]
+
+baseline T_1_0:
+    q: [ 0.00565414 -0.00008262  0.00020464  0.99998399] +- [0.00022021 0.00020931 0.0000851 ]
+    t: [-0.05873819  0.0009421   0.00082417] +- [0.00022082 0.00019749 0.00037261]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 351 / 664 	 Time remaining: 1m 0s                    Progress 352 / 664 	 Time remaining: 1m 0s                    Progress 353 / 664 	 Time remaining: 1m 0s                    Progress 354 / 664 	 Time remaining: 1m 0s                    Progress 355 / 664 	 Time remaining: 59s                    Progress 356 / 664 	 Time remaining: 59s                    Progress 357 / 664 	 Time remaining: 59s                    Progress 358 / 664 	 Time remaining: 59s                    Progress 359 / 664 	 Time remaining: 59s                    Progress 360 / 664 	 Time remaining: 59s                    Progress 361 / 664 	 Time remaining: 59s                    Progress 362 / 664 	 Time remaining: 58s                    Progress 363 / 664 	 Time remaining: 58s                    Progress 364 / 664 	 Time remaining: 58s                    Progress 365 / 664 	 Time remaining: 58s                    Progress 366 / 664 	 Time remaining: 58s                    Progress 367 / 664 	 Time remaining: 57s                    Progress 368 / 664 	 Time remaining: 57s                    Progress 369 / 664 	 Time remaining: 57s                    Progress 370 / 664 	 Time remaining: 57s                    Progress 371 / 664 	 Time remaining: 57s                    Progress 372 / 664 	 Time remaining: 56s                    Progress 373 / 664 	 Time remaining: 56s                    Progress 374 / 664 	 Time remaining: 56s                    Progress 375 / 664 	 Time remaining: 56s                  
+------------------------------------------------------------------
+
+Processed 376 of 664 views with 94 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40085407  0.17424062 -0.17871436  0.09560393] +- [0.01045163 0.03464734 0.04958964 0.02439352]
+    projection: [272.05635313 273.85891713 289.53607823 231.75695043] +- [0.19507009 0.19968803 0.09134714 0.27313018]
+    reprojection error: [-0.000025, 0.000000] +- [0.275855, 0.252028]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40427238  0.16525533 -0.16639659  0.09128854] +- [0.01183428 0.0403293  0.06005906 0.03098046]
+    projection: [272.82433444 274.91740271 326.95727541 218.77782126] +- [0.19375945 0.19383659 0.09620875 0.27007815]
+    reprojection error: [0.000024, -0.000000] +- [0.264365, 0.254447]
+
+baseline T_1_0:
+    q: [ 0.00565249 -0.00006515  0.00019992  0.999984  ] +- [0.00021799 0.00020636 0.00008394]
+    t: [-0.05874371  0.00095388  0.00083227] +- [0.00021891 0.00019562 0.00037063]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 376 / 664 	 Time remaining: 56s                    Progress 377 / 664 	 Time remaining: 55s                    Progress 378 / 664 	 Time remaining: 55s                    Progress 379 / 664 	 Time remaining: 55s                    Progress 380 / 664 	 Time remaining: 55s                    Progress 381 / 664 	 Time remaining: 55s                    Progress 382 / 664 	 Time remaining: 54s                    Progress 383 / 664 	 Time remaining: 54s                    Progress 384 / 664 	 Time remaining: 54s                    Progress 385 / 664 	 Time remaining: 54s                    Progress 386 / 664 	 Time remaining: 53s                    Progress 387 / 664 	 Time remaining: 53s                    Progress 388 / 664 	 Time remaining: 53s                    Progress 389 / 664 	 Time remaining: 53s                    Progress 390 / 664 	 Time remaining: 53s                    Progress 391 / 664 	 Time remaining: 52s                    Progress 392 / 664 	 Time remaining: 52s                    Progress 393 / 664 	 Time remaining: 52s                    Progress 394 / 664 	 Time remaining: 52s                    Progress 395 / 664 	 Time remaining: 52s                    Progress 396 / 664 	 Time remaining: 51s                    Progress 397 / 664 	 Time remaining: 51s                    Progress 398 / 664 	 Time remaining: 51s                    Progress 399 / 664 	 Time remaining: 51s                    Progress 400 / 664 	 Time remaining: 51s                  
+------------------------------------------------------------------
+
+Processed 401 of 664 views with 94 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40085407  0.17424062 -0.17871436  0.09560393] +- [0.01045163 0.03464734 0.04958964 0.02439352]
+    projection: [272.05635313 273.85891713 289.53607823 231.75695043] +- [0.19507009 0.19968803 0.09134714 0.27313018]
+    reprojection error: [-0.000025, 0.000000] +- [0.275855, 0.252028]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40427238  0.16525533 -0.16639659  0.09128854] +- [0.01183428 0.0403293  0.06005906 0.03098046]
+    projection: [272.82433444 274.91740271 326.95727541 218.77782126] +- [0.19375945 0.19383659 0.09620875 0.27007815]
+    reprojection error: [0.000024, -0.000000] +- [0.264365, 0.254447]
+
+baseline T_1_0:
+    q: [ 0.00565249 -0.00006515  0.00019992  0.999984  ] +- [0.00021799 0.00020636 0.00008394]
+    t: [-0.05874371  0.00095388  0.00083227] +- [0.00021891 0.00019562 0.00037063]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 401 / 664 	 Time remaining: 50s                    Progress 402 / 664 	 Time remaining: 50s                    Progress 403 / 664 	 Time remaining: 50s                    Progress 404 / 664 	 Time remaining: 50s                    Progress 405 / 664 	 Time remaining: 50s                    Progress 406 / 664 	 Time remaining: 50s                    Progress 407 / 664 	 Time remaining: 49s                    Progress 408 / 664 	 Time remaining: 49s                    Progress 409 / 664 	 Time remaining: 49s                    Progress 410 / 664 	 Time remaining: 49s                    Progress 411 / 664 	 Time remaining: 49s                    Progress 412 / 664 	 Time remaining: 48s                    Progress 413 / 664 	 Time remaining: 48s                    Progress 414 / 664 	 Time remaining: 48s                    Progress 415 / 664 	 Time remaining: 48s                    Progress 416 / 664 	 Time remaining: 48s                    Progress 417 / 664 	 Time remaining: 47s                    Progress 418 / 664 	 Time remaining: 47s                    Progress 419 / 664 	 Time remaining: 47s                    Progress 420 / 664 	 Time remaining: 47s                    Progress 421 / 664 	 Time remaining: 47s                    Progress 422 / 664 	 Time remaining: 46s                    Progress 423 / 664 	 Time remaining: 46s                    Progress 424 / 664 	 Time remaining: 46s                    Progress 425 / 664 	 Time remaining: 46s                  
+------------------------------------------------------------------
+
+Processed 426 of 664 views with 95 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40057038  0.17434765 -0.17844007  0.09529505] +- [0.01032316 0.03433032 0.0492229  0.02424216]
+    projection: [272.04108551 273.82329938 289.55249876 231.77701767] +- [0.19225773 0.19680501 0.09066377 0.27225769]
+    reprojection error: [0.000023, 0.000002] +- [0.275638, 0.252019]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40394202  0.16536064 -0.16601377  0.09090692] +- [0.01168459 0.03993876 0.05958501 0.03077307]
+    projection: [272.82926212 274.90002394 326.98436187 218.77409977] +- [0.19118508 0.19118738 0.09526405 0.26933444]
+    reprojection error: [-0.000022, -0.000002] +- [0.264221, 0.254354]
+
+baseline T_1_0:
+    q: [ 0.00566069 -0.00005896  0.00019882  0.99998396] +- [0.00021683 0.00020593 0.0000837 ]
+    t: [-0.05875631  0.00099239  0.00086646] +- [0.00021136 0.0001885  0.00036093]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 426 / 664 	 Time remaining: 46s                    Progress 427 / 664 	 Time remaining: 45s                    Progress 428 / 664 	 Time remaining: 45s                    Progress 429 / 664 	 Time remaining: 45s                    Progress 430 / 664 	 Time remaining: 45s                    Progress 431 / 664 	 Time remaining: 45s                    Progress 432 / 664 	 Time remaining: 45s                    Progress 433 / 664 	 Time remaining: 44s                    Progress 434 / 664 	 Time remaining: 45s                    Progress 435 / 664 	 Time remaining: 45s                    Progress 436 / 664 	 Time remaining: 45s                    Progress 437 / 664 	 Time remaining: 45s                    Progress 438 / 664 	 Time remaining: 45s                    Progress 439 / 664 	 Time remaining: 44s                    Progress 440 / 664 	 Time remaining: 44s                    Progress 441 / 664 	 Time remaining: 44s                    Progress 442 / 664 	 Time remaining: 44s                    Progress 443 / 664 	 Time remaining: 43s                    Progress 444 / 664 	 Time remaining: 43s                    Progress 445 / 664 	 Time remaining: 43s                    Progress 446 / 664 	 Time remaining: 43s                    Progress 447 / 664 	 Time remaining: 43s                    Progress 448 / 664 	 Time remaining: 42s                    Progress 449 / 664 	 Time remaining: 42s                    Progress 450 / 664 	 Time remaining: 42s                  
+------------------------------------------------------------------
+
+Processed 451 of 664 views with 95 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40057038  0.17434765 -0.17844007  0.09529505] +- [0.01032316 0.03433032 0.0492229  0.02424216]
+    projection: [272.04108551 273.82329938 289.55249876 231.77701767] +- [0.19225773 0.19680501 0.09066377 0.27225769]
+    reprojection error: [0.000023, 0.000002] +- [0.275638, 0.252019]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40394202  0.16536064 -0.16601377  0.09090692] +- [0.01168459 0.03993876 0.05958501 0.03077307]
+    projection: [272.82926212 274.90002394 326.98436187 218.77409977] +- [0.19118508 0.19118738 0.09526405 0.26933444]
+    reprojection error: [-0.000022, -0.000002] +- [0.264221, 0.254354]
+
+baseline T_1_0:
+    q: [ 0.00566069 -0.00005896  0.00019882  0.99998396] +- [0.00021683 0.00020593 0.0000837 ]
+    t: [-0.05875631  0.00099239  0.00086646] +- [0.00021136 0.0001885  0.00036093]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 451 / 664 	 Time remaining: 42s                    Progress 452 / 664 	 Time remaining: 42s                    Progress 453 / 664 	 Time remaining: 42s                    Progress 454 / 664 	 Time remaining: 41s                    Progress 455 / 664 	 Time remaining: 41s                    Progress 456 / 664 	 Time remaining: 41s                    Progress 457 / 664 	 Time remaining: 41s                    Progress 458 / 664 	 Time remaining: 41s                    Progress 459 / 664 	 Time remaining: 40s                    Progress 460 / 664 	 Time remaining: 40s                    Progress 461 / 664 	 Time remaining: 40s                    Progress 462 / 664 	 Time remaining: 40s                    Progress 463 / 664 	 Time remaining: 40s                    Progress 464 / 664 	 Time remaining: 39s                    Progress 465 / 664 	 Time remaining: 39s                    Progress 466 / 664 	 Time remaining: 39s                    Progress 467 / 664 	 Time remaining: 39s                    Progress 468 / 664 	 Time remaining: 39s                    Progress 469 / 664 	 Time remaining: 38s                    Progress 470 / 664 	 Time remaining: 38s                    Progress 471 / 664 	 Time remaining: 38s                    Progress 472 / 664 	 Time remaining: 38s                    Progress 473 / 664 	 Time remaining: 38s                    Progress 474 / 664 	 Time remaining: 37s                    Progress 475 / 664 	 Time remaining: 37s                  
+------------------------------------------------------------------
+
+Processed 476 of 664 views with 96 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40030788  0.1743459  -0.17831257  0.09522527] +- [0.01019026 0.03400241 0.04882844 0.02407   ]
+    projection: [271.95168938 273.72745984 289.58435626 231.78501317] +- [0.18982016 0.19427487 0.09007279 0.27176317]
+    reprojection error: [0.000024, 0.000002] +- [0.275738, 0.252310]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40330698  0.16560724 -0.16528743  0.09021341] +- [0.01152192 0.03950362 0.05902907 0.03051471]
+    projection: [272.76950669 274.83176517 327.02950673 218.7579194 ] +- [0.18893827 0.18890916 0.09454244 0.26894522]
+    reprojection error: [-0.000023, -0.000002] +- [0.263871, 0.254984]
+
+baseline T_1_0:
+    q: [ 0.00566828 -0.00004706  0.00019762  0.99998391] +- [0.00021591 0.0002055  0.00008345]
+    t: [-0.05876892  0.00103352  0.0008878 ] +- [0.00020467 0.0001829  0.00035348]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 476 / 664 	 Time remaining: 37s                    Progress 477 / 664 	 Time remaining: 37s                    Progress 478 / 664 	 Time remaining: 37s                    Progress 479 / 664 	 Time remaining: 37s                    Progress 480 / 664 	 Time remaining: 36s                    Progress 481 / 664 	 Time remaining: 36s                    Progress 482 / 664 	 Time remaining: 36s                    Progress 483 / 664 	 Time remaining: 36s                    Progress 484 / 664 	 Time remaining: 36s                    Progress 485 / 664 	 Time remaining: 35s                    Progress 486 / 664 	 Time remaining: 35s                    Progress 487 / 664 	 Time remaining: 35s                    Progress 488 / 664 	 Time remaining: 35s                    Progress 489 / 664 	 Time remaining: 34s                    Progress 490 / 664 	 Time remaining: 34s                    Progress 491 / 664 	 Time remaining: 34s                    Progress 492 / 664 	 Time remaining: 34s                    Progress 493 / 664 	 Time remaining: 34s                    Progress 494 / 664 	 Time remaining: 33s                    Progress 495 / 664 	 Time remaining: 33s                    Progress 496 / 664 	 Time remaining: 33s                    Progress 497 / 664 	 Time remaining: 33s                    Progress 498 / 664 	 Time remaining: 33s                    Progress 499 / 664 	 Time remaining: 32s                    Progress 500 / 664 	 Time remaining: 32s                  
+------------------------------------------------------------------
+
+Processed 501 of 664 views with 96 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40037935  0.17432248 -0.17837568  0.09527897] +- [0.01019091 0.03400742 0.04883945 0.02407725]
+    projection: [271.9653733  273.74018619 289.5796031  231.78528249] +- [0.18983045 0.19428147 0.0900699  0.27175892]
+    reprojection error: [0.000024, 0.000002] +- [0.275632, 0.252056]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40336072  0.16559511 -0.16533665  0.09025505] +- [0.01152285 0.03951024 0.05904396 0.03052501]
+    projection: [272.78290324 274.84460304 327.02481059 218.75966051] +- [0.1889494  0.18892213 0.09453611 0.26893898]
+    reprojection error: [-0.000023, -0.000002] +- [0.263869, 0.254961]
+
+baseline T_1_0:
+    q: [ 0.00566779 -0.00004879  0.0001977   0.99998392] +- [0.00021592 0.0002055  0.00008345]
+    t: [-0.05877077  0.00103084  0.00088564] +- [0.00020469 0.00018292 0.00035351]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 501 / 664 	 Time remaining: 32s                    Progress 502 / 664 	 Time remaining: 32s                    Progress 503 / 664 	 Time remaining: 32s                    Progress 504 / 664 	 Time remaining: 31s                    Progress 505 / 664 	 Time remaining: 31s                    Progress 506 / 664 	 Time remaining: 31s                    Progress 507 / 664 	 Time remaining: 31s                    Progress 508 / 664 	 Time remaining: 31s                    Progress 509 / 664 	 Time remaining: 30s                    Progress 510 / 664 	 Time remaining: 30s                    Progress 511 / 664 	 Time remaining: 30s                    Progress 512 / 664 	 Time remaining: 30s                    Progress 513 / 664 	 Time remaining: 29s                    Progress 514 / 664 	 Time remaining: 29s                    Progress 515 / 664 	 Time remaining: 29s                    Progress 516 / 664 	 Time remaining: 29s                    Progress 517 / 664 	 Time remaining: 29s                    Progress 518 / 664 	 Time remaining: 28s                    Progress 519 / 664 	 Time remaining: 28s                    Progress 520 / 664 	 Time remaining: 28s                    Progress 521 / 664 	 Time remaining: 28s                    Progress 522 / 664 	 Time remaining: 28s                    Progress 523 / 664 	 Time remaining: 27s                    Progress 524 / 664 	 Time remaining: 27s                    Progress 525 / 664 	 Time remaining: 27s                  
+------------------------------------------------------------------
+
+Processed 526 of 664 views with 96 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40037935  0.17432248 -0.17837568  0.09527897] +- [0.01019091 0.03400742 0.04883945 0.02407725]
+    projection: [271.9653733  273.74018619 289.5796031  231.78528249] +- [0.18983045 0.19428147 0.0900699  0.27175892]
+    reprojection error: [0.000024, 0.000002] +- [0.275632, 0.252056]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40336072  0.16559511 -0.16533665  0.09025505] +- [0.01152285 0.03951024 0.05904396 0.03052501]
+    projection: [272.78290324 274.84460304 327.02481059 218.75966051] +- [0.1889494  0.18892213 0.09453611 0.26893898]
+    reprojection error: [-0.000023, -0.000002] +- [0.263869, 0.254961]
+
+baseline T_1_0:
+    q: [ 0.00566779 -0.00004879  0.0001977   0.99998392] +- [0.00021592 0.0002055  0.00008345]
+    t: [-0.05877077  0.00103084  0.00088564] +- [0.00020469 0.00018292 0.00035351]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 526 / 664 	 Time remaining: 27s                    Progress 527 / 664 	 Time remaining: 27s                    Progress 528 / 664 	 Time remaining: 26s                    Progress 529 / 664 	 Time remaining: 26s                    Progress 530 / 664 	 Time remaining: 26s                    Progress 531 / 664 	 Time remaining: 26s                    Progress 532 / 664 	 Time remaining: 26s                    Progress 533 / 664 	 Time remaining: 25s                    Progress 534 / 664 	 Time remaining: 25s                    Progress 535 / 664 	 Time remaining: 25s                    Progress 536 / 664 	 Time remaining: 25s                    Progress 537 / 664 	 Time remaining: 25s                    Progress 538 / 664 	 Time remaining: 24s                    Progress 539 / 664 	 Time remaining: 24s                    Progress 540 / 664 	 Time remaining: 24s                    Progress 541 / 664 	 Time remaining: 24s                    Progress 542 / 664 	 Time remaining: 24s                    Progress 543 / 664 	 Time remaining: 23s                    Progress 544 / 664 	 Time remaining: 23s                    Progress 545 / 664 	 Time remaining: 23s                    Progress 546 / 664 	 Time remaining: 23s                    Progress 547 / 664 	 Time remaining: 23s                    Progress 548 / 664 	 Time remaining: 22s                    Progress 549 / 664 	 Time remaining: 22s                    Progress 550 / 664 	 Time remaining: 22s                  
+------------------------------------------------------------------
+
+Processed 551 of 664 views with 96 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40037935  0.17432248 -0.17837568  0.09527897] +- [0.01019091 0.03400742 0.04883945 0.02407725]
+    projection: [271.9653733  273.74018619 289.5796031  231.78528249] +- [0.18983045 0.19428147 0.0900699  0.27175892]
+    reprojection error: [0.000024, 0.000002] +- [0.275632, 0.252056]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40336072  0.16559511 -0.16533665  0.09025505] +- [0.01152285 0.03951024 0.05904396 0.03052501]
+    projection: [272.78290324 274.84460304 327.02481059 218.75966051] +- [0.1889494  0.18892213 0.09453611 0.26893898]
+    reprojection error: [-0.000023, -0.000002] +- [0.263869, 0.254961]
+
+baseline T_1_0:
+    q: [ 0.00566779 -0.00004879  0.0001977   0.99998392] +- [0.00021592 0.0002055  0.00008345]
+    t: [-0.05877077  0.00103084  0.00088564] +- [0.00020469 0.00018292 0.00035351]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 551 / 664 	 Time remaining: 22s                    Progress 552 / 664 	 Time remaining: 22s                    Progress 553 / 664 	 Time remaining: 21s                    Progress 554 / 664 	 Time remaining: 21s                    Progress 555 / 664 	 Time remaining: 21s                    Progress 556 / 664 	 Time remaining: 21s                    Progress 557 / 664 	 Time remaining: 21s                    Progress 558 / 664 	 Time remaining: 20s                    Progress 559 / 664 	 Time remaining: 20s                    Progress 560 / 664 	 Time remaining: 20s                    Progress 561 / 664 	 Time remaining: 20s                    Progress 562 / 664 	 Time remaining: 20s                    Progress 563 / 664 	 Time remaining: 19s                    Progress 564 / 664 	 Time remaining: 19s                    Progress 565 / 664 	 Time remaining: 19s                    Progress 566 / 664 	 Time remaining: 19s                    Progress 567 / 664 	 Time remaining: 19s                    Progress 568 / 664 	 Time remaining: 18s                    Progress 569 / 664 	 Time remaining: 18s                    Progress 570 / 664 	 Time remaining: 18s                    Progress 571 / 664 	 Time remaining: 18s                    Progress 572 / 664 	 Time remaining: 18s                    Progress 573 / 664 	 Time remaining: 17s                    Progress 574 / 664 	 Time remaining: 17s                    Progress 575 / 664 	 Time remaining: 17s                  
+------------------------------------------------------------------
+
+Processed 576 of 664 views with 96 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40037935  0.17432248 -0.17837568  0.09527897] +- [0.01019091 0.03400742 0.04883945 0.02407725]
+    projection: [271.9653733  273.74018619 289.5796031  231.78528249] +- [0.18983045 0.19428147 0.0900699  0.27175892]
+    reprojection error: [0.000024, 0.000002] +- [0.275632, 0.252056]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40336072  0.16559511 -0.16533665  0.09025505] +- [0.01152285 0.03951024 0.05904396 0.03052501]
+    projection: [272.78290324 274.84460304 327.02481059 218.75966051] +- [0.1889494  0.18892213 0.09453611 0.26893898]
+    reprojection error: [-0.000023, -0.000002] +- [0.263869, 0.254961]
+
+baseline T_1_0:
+    q: [ 0.00566779 -0.00004879  0.0001977   0.99998392] +- [0.00021592 0.0002055  0.00008345]
+    t: [-0.05877077  0.00103084  0.00088564] +- [0.00020469 0.00018292 0.00035351]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 576 / 664 	 Time remaining: 17s                    Progress 577 / 664 	 Time remaining: 17s                    Progress 578 / 664 	 Time remaining: 16s                    Progress 579 / 664 	 Time remaining: 16s                    Progress 580 / 664 	 Time remaining: 16s                    Progress 581 / 664 	 Time remaining: 16s                    Progress 582 / 664 	 Time remaining: 16s                    Progress 583 / 664 	 Time remaining: 15s                    Progress 584 / 664 	 Time remaining: 15s                    Progress 585 / 664 	 Time remaining: 15s                    Progress 586 / 664 	 Time remaining: 15s                    Progress 587 / 664 	 Time remaining: 15s                    Progress 588 / 664 	 Time remaining: 14s                    Progress 589 / 664 	 Time remaining: 14s                    Progress 590 / 664 	 Time remaining: 14s                    Progress 591 / 664 	 Time remaining: 14s                    Progress 592 / 664 	 Time remaining: 14s                    Progress 593 / 664 	 Time remaining: 13s                    Progress 594 / 664 	 Time remaining: 13s                    Progress 595 / 664 	 Time remaining: 13s                    Progress 596 / 664 	 Time remaining: 13s                    Progress 597 / 664 	 Time remaining: 13s                    Progress 598 / 664 	 Time remaining: 12s                    Progress 599 / 664 	 Time remaining: 12s                    Progress 600 / 664 	 Time remaining: 12s                  
+------------------------------------------------------------------
+
+Processed 601 of 664 views with 96 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40037935  0.17432248 -0.17837568  0.09527897] +- [0.01019091 0.03400742 0.04883945 0.02407725]
+    projection: [271.9653733  273.74018619 289.5796031  231.78528249] +- [0.18983045 0.19428147 0.0900699  0.27175892]
+    reprojection error: [0.000024, 0.000002] +- [0.275632, 0.252056]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40336072  0.16559511 -0.16533665  0.09025505] +- [0.01152285 0.03951024 0.05904396 0.03052501]
+    projection: [272.78290324 274.84460304 327.02481059 218.75966051] +- [0.1889494  0.18892213 0.09453611 0.26893898]
+    reprojection error: [-0.000023, -0.000002] +- [0.263869, 0.254961]
+
+baseline T_1_0:
+    q: [ 0.00566779 -0.00004879  0.0001977   0.99998392] +- [0.00021592 0.0002055  0.00008345]
+    t: [-0.05877077  0.00103084  0.00088564] +- [0.00020469 0.00018292 0.00035351]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 601 / 664 	 Time remaining: 12s                    Progress 602 / 664 	 Time remaining: 12s                    Progress 603 / 664 	 Time remaining: 11s                    Progress 604 / 664 	 Time remaining: 11s                    Progress 605 / 664 	 Time remaining: 11s                    Progress 606 / 664 	 Time remaining: 11s                    Progress 607 / 664 	 Time remaining: 11s                    Progress 608 / 664 	 Time remaining: 10s                    Progress 609 / 664 	 Time remaining: 10s                    Progress 610 / 664 	 Time remaining: 10s                    Progress 611 / 664 	 Time remaining: 10s                    Progress 612 / 664 	 Time remaining: 10s                    Progress 613 / 664 	 Time remaining: 10s                    Progress 614 / 664 	 Time remaining: 9s                    Progress 615 / 664 	 Time remaining: 9s                    Progress 616 / 664 	 Time remaining: 9s                    Progress 617 / 664 	 Time remaining: 9s                    Progress 618 / 664 	 Time remaining: 9s                    Progress 619 / 664 	 Time remaining: 8s                    Progress 620 / 664 	 Time remaining: 8s                    Progress 621 / 664 	 Time remaining: 8s                    Progress 622 / 664 	 Time remaining: 8s                    Progress 623 / 664 	 Time remaining: 8s                    Progress 624 / 664 	 Time remaining: 7s                    Progress 625 / 664 	 Time remaining: 7s                  
+------------------------------------------------------------------
+
+Processed 626 of 664 views with 96 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40037935  0.17432248 -0.17837568  0.09527897] +- [0.01019091 0.03400742 0.04883945 0.02407725]
+    projection: [271.9653733  273.74018619 289.5796031  231.78528249] +- [0.18983045 0.19428147 0.0900699  0.27175892]
+    reprojection error: [0.000024, 0.000002] +- [0.275632, 0.252056]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40336072  0.16559511 -0.16533665  0.09025505] +- [0.01152285 0.03951024 0.05904396 0.03052501]
+    projection: [272.78290324 274.84460304 327.02481059 218.75966051] +- [0.1889494  0.18892213 0.09453611 0.26893898]
+    reprojection error: [-0.000023, -0.000002] +- [0.263869, 0.254961]
+
+baseline T_1_0:
+    q: [ 0.00566779 -0.00004879  0.0001977   0.99998392] +- [0.00021592 0.0002055  0.00008345]
+    t: [-0.05877077  0.00103084  0.00088564] +- [0.00020469 0.00018292 0.00035351]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 626 / 664 	 Time remaining: 7s                    Progress 627 / 664 	 Time remaining: 7s                    Progress 628 / 664 	 Time remaining: 7s                    Progress 629 / 664 	 Time remaining: 6s                    Progress 630 / 664 	 Time remaining: 6s                    Progress 631 / 664 	 Time remaining: 6s                    Progress 632 / 664 	 Time remaining: 6s                    Progress 633 / 664 	 Time remaining: 6s                    Progress 634 / 664 	 Time remaining: 5s                    Progress 635 / 664 	 Time remaining: 5s                    Progress 636 / 664 	 Time remaining: 5s                    Progress 637 / 664 	 Time remaining: 5s                    Progress 638 / 664 	 Time remaining: 5s                    Progress 639 / 664 	 Time remaining: 4s                    Progress 640 / 664 	 Time remaining: 4s                    Progress 641 / 664 	 Time remaining: 4s                    Progress 642 / 664 	 Time remaining: 4s                    Progress 643 / 664 	 Time remaining: 4s                    Progress 644 / 664 	 Time remaining: 3s                    Progress 645 / 664 	 Time remaining: 3s                    Progress 646 / 664 	 Time remaining: 3s                    Progress 647 / 664 	 Time remaining: 3s                    Progress 648 / 664 	 Time remaining: 3s                    Progress 649 / 664 	 Time remaining: 2s                    Progress 650 / 664 	 Time remaining: 2s                  
+------------------------------------------------------------------
+
+Processed 651 of 664 views with 97 views used
+
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40051562  0.1742713  -0.17840812  0.0953561 ] +- [0.0101645  0.03388278 0.04865552 0.02399626]
+    projection: [272.04460618 273.81988046 289.54928602 231.78805059] +- [0.18906221 0.1935025  0.09012008 0.27096449]
+    reprojection error: [0.000015, 0.000000] +- [0.275781, 0.252593]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40319572  0.16587179 -0.16488965  0.08967497] +- [0.01136679 0.03862624 0.05728234 0.0293993 ]
+    projection: [272.87060034 274.93768932 326.99622628 218.76576221] +- [0.18834731 0.18825355 0.09480655 0.26823584]
+    reprojection error: [-0.000015, -0.000000] +- [0.264643, 0.255710]
+
+baseline T_1_0:
+    q: [ 0.00566479 -0.00005253  0.00020074  0.99998393] +- [0.00021346 0.00020312 0.00008276]
+    t: [-0.05877532  0.00102817  0.00088517] +- [0.00020432 0.00018286 0.00035299]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+------------------------------------------------------------------
+  Progress 651 / 664 	 Time remaining: 2s                    Progress 652 / 664 	 Time remaining: 2s                    Progress 653 / 664 	 Time remaining: 2s                    Progress 654 / 664 	 Time remaining: 1s                    Progress 655 / 664 	 Time remaining: 1s                    Progress 656 / 664 	 Time remaining: 1s                    Progress 657 / 664 	 Time remaining: 1s                    Progress 658 / 664 	 Time remaining: 1s                    Progress 659 / 664 	 Time remaining: 0s                    Progress 660 / 664 	 Time remaining: 0s                    Progress 661 / 664 	 Time remaining: 0s                    Progress 662 / 664 	 Time remaining: 0s                    Progress 663 / 664 	 Time remaining: 0s                    Progress 664 / 664 	 Time remaining:                   
+
+All views have been processed.
+
+Starting final outlier filtering...
+  Progress 1 / 97 	 Time remaining: 12s                    Progress 2 / 97 	 Time remaining: 38s                    Progress 3 / 97 	 Time remaining: 29s                    Progress 4 / 97 	 Time remaining: 24s                    Progress 5 / 97 	 Time remaining: 21s                    Progress 6 / 97 	 Time remaining: 19s                    Progress 7 / 97 	 Time remaining: 18s                    Progress 8 / 97 	 Time remaining: 17s                    Progress 9 / 97 	 Time remaining: 16s                    Progress 10 / 97 	 Time remaining: 15s                    Progress 11 / 97 	 Time remaining: 15s                    Progress 12 / 97 	 Time remaining: 14s                    Progress 13 / 97 	 Time remaining: 14s                    Progress 14 / 97 	 Time remaining: 13s                    Progress 15 / 97 	 Time remaining: 13s                    Progress 16 / 97 	 Time remaining: 13s                    Progress 17 / 97 	 Time remaining: 12s                    Progress 18 / 97 	 Time remaining: 12s                    Progress 19 / 97 	 Time remaining: 12s                    Progress 20 / 97 	 Time remaining: 11s                    Progress 21 / 97 	 Time remaining: 11s                    Progress 22 / 97 	 Time remaining: 11s                    Progress 23 / 97 	 Time remaining: 11s                    Progress 24 / 97 	 Time remaining: 11s                    Progress 25 / 97 	 Time remaining: 10s                    Progress 26 / 97 	 Time remaining: 11s                    Progress 27 / 97 	 Time remaining: 11s                    Progress 28 / 97 	 Time remaining: 10s                    Progress 29 / 97 	 Time remaining: 10s                    Progress 30 / 97 	 Time remaining: 10s                    Progress 31 / 97 	 Time remaining: 10s                    Progress 32 / 97 	 Time remaining: 9s                    Progress 33 / 97 	 Time remaining: 9s                    Progress 34 / 97 	 Time remaining: 9s                    Progress 35 / 97 	 Time remaining: 9s                    Progress 36 / 97 	 Time remaining: 9s                    Progress 37 / 97 	 Time remaining: 8s                    Progress 38 / 97 	 Time remaining: 8s                    Progress 39 / 97 	 Time remaining: 8s                    Progress 40 / 97 	 Time remaining: 8s                    Progress 41 / 97 	 Time remaining: 8s                    Progress 42 / 97 	 Time remaining: 8s                    Progress 43 / 97 	 Time remaining: 7s                    Progress 44 / 97 	 Time remaining: 7s                    Progress 45 / 97 	 Time remaining: 7s                    Progress 46 / 97 	 Time remaining: 7s                    Progress 47 / 97 	 Time remaining: 7s                    Progress 48 / 97 	 Time remaining: 7s                    Progress 49 / 97 	 Time remaining: 6s                    Progress 50 / 97 	 Time remaining: 6s                    Progress 51 / 97 	 Time remaining: 6s                    Progress 52 / 97 	 Time remaining: 6s                    Progress 53 / 97 	 Time remaining: 6s                    Progress 54 / 97 	 Time remaining: 6s                    Progress 55 / 97 	 Time remaining: 6s                    Progress 56 / 97 	 Time remaining: 6s                    Progress 57 / 97 	 Time remaining: 5s                    Progress 58 / 97 	 Time remaining: 5s                    Progress 59 / 97 	 Time remaining: 6s                    Progress 60 / 97 	 Time remaining: 6s                    Progress 61 / 97 	 Time remaining: 6s                    Progress 62 / 97 	 Time remaining: 5s                    Progress 63 / 97 	 Time remaining: 5s                    Progress 64 / 97 	 Time remaining: 5s                    Progress 65 / 97 	 Time remaining: 5s                    Progress 66 / 97 	 Time remaining: 5s                    Progress 67 / 97 	 Time remaining: 4s                    Progress 68 / 97 	 Time remaining: 4s                    Progress 69 / 97 	 Time remaining: 4s                    Progress 70 / 97 	 Time remaining: 4s                    Progress 71 / 97 	 Time remaining: 4s                    Progress 72 / 97 	 Time remaining: 4s                    Progress 73 / 97 	 Time remaining: 3s                    Progress 74 / 97 	 Time remaining: 3s                    Progress 75 / 97 	 Time remaining: 3s                    Progress 76 / 97 	 Time remaining: 3s                    Progress 77 / 97 	 Time remaining: 3s                    Progress 78 / 97 	 Time remaining: 3s                    Progress 79 / 97 	 Time remaining: 2s                    Progress 80 / 97 	 Time remaining: 2s                    Progress 81 / 97 	 Time remaining: 2s                    Progress 82 / 97 	 Time remaining: 2s                    Progress 83 / 97 	 Time remaining: 2s                    Progress 84 / 97 	 Time remaining: 2s                    Progress 85 / 97 	 Time remaining: 1s                    Progress 86 / 97 	 Time remaining: 1s                    Progress 87 / 97 	 Time remaining: 1s                    Progress 88 / 97 	 Time remaining: 1s                    Progress 89 / 97 	 Time remaining: 1s                    Progress 90 / 97 	 Time remaining: 1s                    Progress 91 / 97 	 Time remaining: 0s                    Progress 92 / 97 	 Time remaining: 0s                    Progress 93 / 97 	 Time remaining: 0s                    Progress 94 / 97 	 Time remaining: 0s                    Progress 95 / 97 	 Time remaining: 0s                    Progress 96 / 97 	 Time remaining: 0s                    Progress 97 / 97 	 Time remaining: 59m 60s                  [33m[ WARN] [1796443663.198374]: Removed 181 outlier corners.[0m
+
+
+..................................................................
+
+Calibration complete.
+
+
+Processed 664 images with 91 images used
+Calibration results 
+====================
+Camera-system parameters:
+cam0 (/cam0/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40073345  0.17375669 -0.1791717   0.09611462] +- [0.01054886 0.0350628  0.0502133  0.02469784]
+    projection: [271.914325   273.68703143 289.54640625 231.84931833] +- [0.19686709 0.20126007 0.09130897 0.27486689]
+    reprojection error: [0.000026, 0.000002] +- [0.271260, 0.251579]
+
+cam1 (/cam1/image_raw):
+    type: <class 'aslam_cv.libaslam_cv_python.EquidistantDistortedPinholeCameraGeometry'>
+    distortion: [ 0.40321016  0.16560108 -0.16529597  0.09008123] +- [0.01178938 0.04001519 0.05925293 0.03037652]
+    projection: [272.77437391 274.83848278 327.00006111 218.80254076] +- [0.19573547 0.19589478 0.09621083 0.2717138 ]
+    reprojection error: [-0.000024, -0.000002] +- [0.260371, 0.254212]
+
+baseline T_1_0:
+    q: [ 0.00568041 -0.0000334   0.00020088  0.99998385] +- [0.0002205  0.00020904 0.00008493]
+    t: [-0.05876467  0.00106406  0.00095484] +- [0.00020591 0.0001849  0.0003623 ]
+
+
+
+Target configuration
+====================
+
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+Results written to:
+  Saving camera chain calibration to file: cam2_stereo-camchain.yaml
+  Detailed results written to file: cam2_stereo-results-cam.txt
+
+Generating result report...
+  Report written to cam2_stereo-report-cam.pdf
+

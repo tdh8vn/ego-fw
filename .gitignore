@@ -1,8 +1,6 @@
-# Dữ liệu ghi / hiệu chỉnh thô (nhiều GB) — không đưa lên git
-ego-rig/calib/data/
-ego-rig/calib/cam2/data/
-*.bag
-*.mjpeg
+# 2 file imu.bag > 2 GB (vượt giới hạn LFS): đã cắt thành imu.bag.part00/01 — xem ego-rig/calib/data/GHEP_FILE.md
+ego-rig/calib/data/imu_20261205_113959/imu.bag
+ego-rig/calib/data/imu_20261205_113959_fix/imu.bag
 
 # Build / cache
 __pycache__/

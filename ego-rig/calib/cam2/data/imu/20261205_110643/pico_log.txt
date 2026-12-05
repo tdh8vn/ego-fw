@@ -1,0 +1,2 @@
+3614649881 Log(text='reset bo dem')
+3614650001 Hello(proto_ver=1, sys_clk_hz=200000000, board_id='4250305539333108', fw_version='fw_main 0.3.0')

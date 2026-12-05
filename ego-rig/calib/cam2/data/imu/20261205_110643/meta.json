@@ -1,0 +1,50 @@
+{
+  "args": {
+    "video": "0",
+    "pico": "COM10",
+    "size": "1280x480",
+    "fps": 30,
+    "duration": 90.0,
+    "segment_s": 0
+  },
+  "status": "done",
+  "start_realtime": 1796443603.5036342,
+  "start_mono_us": 3614623696,
+  "session": "calib/cam2/data/imu\\20261205_110643",
+  "segment_index": 0,
+  "camera": {
+    "width": 1280,
+    "height": 480,
+    "pixfmt": "MJPG>JPEG",
+    "fps": 30.00003000003,
+    "backend": "dshow",
+    "exposure": -4.0,
+    "gain": 255.0,
+    "ts_note": "v4l2_ts_us = host_us lúc read() trả khung; v4l2_seq = số đếm"
+  },
+  "stop_mono_us": 3708059684,
+  "stop_reason": "duration",
+  "frames": 2704,
+  "v4l2_seq_gaps": 0,
+  "bad_jpeg": 0,
+  "first_frame_host_us": 3618013374,
+  "errors": {
+    "camera": null,
+    "pico": null
+  },
+  "pico_hello": {
+    "proto_ver": 1,
+    "sys_clk_hz": 200000000,
+    "board_id": "4250305539333108",
+    "fw_version": "fw_main 0.3.0"
+  },
+  "pico_overlap_s": 1.0,
+  "pico_decoded": {
+    "strobe": 2732,
+    "imu": 37554,
+    "status": 94,
+    "log": 2,
+    "crc_errors": 0,
+    "junk_bytes": 0
+  }
+}

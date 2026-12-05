@@ -1,0 +1,7 @@
+Phiên: calib/cam2/data/imu/20261205_110643
+Khung: 2704, STROBE: 2732 (bỏ 8 xung giả/nhiễu), chu kỳ 33325.0 µs
+Đồng hồ Pico→host: trôi -76.37 ppm (theo khung camera), -68.00 ppm (theo gói serial); độ trễ gói trung vị trên cận dưới 183 µs
+Ghép: 2703/2704 khung (99.96 %), v4l2_ts − mid = 38.84 ms (thô 5.52, frame_lag 1), phần dư σ 482 µs, max |7422| µs
+STROBE ghép liên tiếp: 2702/2702 cặp; nhảy cóc: 0
+Khung không ghép: 1 (t_mid ước lượng từ v4l2_ts)
+Phơi sáng: TB 2.25 ms

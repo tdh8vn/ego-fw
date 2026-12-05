@@ -1,0 +1,7 @@
+Phiên: /root/calib/imu/20261205_113959
+Khung: 3591, STROBE: 3594 (bỏ 1 xung giả/nhiễu), chu kỳ 33322.0 µs
+Đồng hồ Pico→host: trôi -32.72 ppm (theo khung camera), -40.11 ppm (theo gói serial); độ trễ gói trung vị trên cận dưới 710 µs
+Ghép: 3591/3591 khung (100.00 %), v4l2_ts − mid = -14.49 ms, phần dư σ 2243 µs, max |7111| µs
+STROBE ghép liên tiếp: 3590/3590 cặp; nhảy cóc: 0
+Khung không ghép: 0 (t_mid ước lượng từ v4l2_ts)
+Phơi sáng: TB 2.25 ms

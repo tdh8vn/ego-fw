@@ -57,7 +57,15 @@
   **timeshift −31,7 ms ≈ −1 khung** → DirectShow giao khung trễ thêm 1 khung (độ trễ thật ~38,8 ms, không phải 5,5).
   Sửa `align.py`: `--frame-lag N`, mặc định 1 nếu `meta.json camera.backend = dshow`, 0 cho box (bản sao
   `host/_backup/align_2026-12-05_truoc_frame_lag.py.txt`). Chạy lại: +1,61 ms (khớp bản sửa phiên box bộ 1 → độ trễ bộ lọc IMU ~1,6 ms).
-- [ ] Hiệu chỉnh camera–IMU (`kalibr_calibrate_imu_camera`) → `timeshift_cam_imu`, T_cam_imu.
+- [x] Hiệu chỉnh camera–IMU (2026-12-05, phiên `imu_20261205_113959_fix`, 120 s, 3591 khung, phơi 2,25 ms gain 255):
+      **`calib/camchain_imucam_2026-12-05.yaml`** (+ `report_imucam_2026-12-05.pdf`, `report_cam_2026-12-05.pdf`).
+      Chiếu lại 0,43 / 0,37 px; gyro/accel normalized ~1,3/1,4 (số nhiễu khởi đầu tạm hợp). **timeshift_cam_imu = +1,63 ms**.
+      T_cam0_imu: IMU quay ~180° quanh trục y so với cam0 (IMU úp mặt về camera), IMU ở (x 25,0, y −2,3, z −33,2) mm
+      trong hệ cam0 (cam1: x −34,8 → khớp baseline 59,8 mm).
+- [x] **Lỗi align.py lệch 1 khung** (2026-12-05): d = v4l2_ts − mid mơ hồ ±1 chu kỳ; phiên imu ra d = −14,5 ms → mọi
+      khung gắn STROBE của khung SAU → Kalibr đo timeshift −31,7 ms. Sửa: `d %= period` (+ cảnh báo sát ranh giới).
+      Phiên imu sửa trên PC bằng cách lùi ảnh đúng 1 chu kỳ (STROBE liên tục) → `_fix`. align.py mới CHƯA chép lên box
+      (/tmp/align_fix.py có bản tạm). Phiên stereo2 d = +13,4 ms → đúng; stereo (đầu) sai nhưng đã bỏ.
 - [ ] (Tuỳ chọn) Allan variance IMU (đứng yên 2–3 giờ) để thay số trong `imu0_icm45686.yaml`.
 - [ ] Kalibr chạy trên PC (Docker ROS), tạo bag bằng `kalibr_bagcreater`.
 - [ ] Thử SLAM (VIO) trên dữ liệu sau khi có hiệu chỉnh.

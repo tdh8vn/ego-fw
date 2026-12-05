@@ -1,0 +1,120 @@
+Calibration results
+===================
+Normalized Residuals
+----------------------------
+Reprojection error (cam0):     mean 0.43058649881451094, median 0.4076426663771223, std: 0.21713924124514503
+Reprojection error (cam1):     mean 0.3733603117414483, median 0.35546076462098103, std: 0.18803725403512395
+Gyroscope error (imu0):        mean 1.3058850430250803, median 0.8104692979150547, std: 1.6749382839649198
+Accelerometer error (imu0):    mean 1.4434975029169, median 0.8732011736939433, std: 1.8341061637857365
+
+Residuals
+----------------------------
+Reprojection error (cam0) [px]:     mean 0.43058649881451094, median 0.4076426663771223, std: 0.21713924124514503
+Reprojection error (cam1) [px]:     mean 0.3733603117414483, median 0.35546076462098103, std: 0.18803725403512395
+Gyroscope error (imu0) [rad/s]:     mean 0.0052235401721003214, median 0.0032418771916602187, std: 0.006699753135859679
+Accelerometer error (imu0) [m/s^2]: mean 0.057739900116676006, median 0.03492804694775774, std: 0.07336424655142947
+
+Transformation (cam0):
+-----------------------
+T_ci:  (imu0 to cam0): 
+[[-0.99996399 -0.0020322   0.00824006  0.02502423]
+ [-0.00192572  0.99991481  0.01290997 -0.00232223]
+ [-0.00826559  0.01289364 -0.99988271 -0.0331967 ]
+ [ 0.          0.          0.          1.        ]]
+
+T_ic:  (cam0 to imu0): 
+[[-0.99996399 -0.00192572 -0.00826559  0.02474447]
+ [-0.0020322   0.99991481  0.01289364  0.00280091]
+ [ 0.00824006  0.01290997 -0.99988271 -0.03336903]
+ [ 0.          0.          0.          1.        ]]
+
+timeshift cam0 to imu0: [s] (t_imu = t_cam + shift)
+-0.03169152468816356
+
+
+Transformation (cam1):
+-----------------------
+T_ci:  (imu0 to cam1): 
+[[-0.99992449 -0.00213927  0.01210131 -0.0347712 ]
+ [-0.00198596  0.99991781  0.01266639 -0.00241046]
+ [-0.01212741  0.0126414  -0.99984655 -0.03328447]
+ [ 0.          0.          0.          1.        ]]
+
+T_ic:  (cam1 to imu0): 
+[[-0.99992449 -0.00198596 -0.01212741 -0.03517702]
+ [-0.00213927  0.99991781  0.0126414   0.00275664]
+ [ 0.01210131  0.01266639 -0.99984655 -0.03282806]
+ [ 0.          0.          0.          1.        ]]
+
+timeshift cam1 to imu0: [s] (t_imu = t_cam + shift)
+-0.031705596448954085
+
+Baselines:
+----------
+Baseline (cam0 to cam1): 
+[[ 0.99999254 -0.00005729 -0.00386251 -0.0599236 ]
+ [ 0.00005823  0.99999997  0.00024409 -0.00008158]
+ [ 0.00386249 -0.00024431  0.99999251 -0.00018524]
+ [ 0.          0.          0.          1.        ]]
+baseline norm:  0.05992394224015776 [m]
+
+
+Gravity vector in target coords: [m/s^2]
+[ 0.10619207 -9.80580452  0.05782636]
+
+
+Calibration configuration
+=========================
+
+cam0
+-----
+  Camera model: pinhole
+  Focal length: [271.84402381684026, 273.52955246110224]
+  Principal point: [302.3552136701834, 223.16583535459654]
+  Distortion model: equidistant
+  Distortion coefficients: [0.4011806693684672, 0.1453869431713783, -0.13452953206997725, 0.06983116371319256]
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+cam1
+-----
+  Camera model: pinhole
+  Focal length: [271.20330541065715, 272.9972197134966]
+  Principal point: [346.82910887841905, 234.7110342096358]
+  Distortion model: equidistant
+  Distortion coefficients: [0.39495821855075836, 0.1620458330111191, -0.1600620854691015, 0.08293324063854354]
+  Type: aprilgrid
+  Tags: 
+    Rows: 4
+    Cols: 6
+    Size: 0.046 [m]
+    Spacing 0.0138 [m]
+
+
+
+IMU configuration
+=================
+
+IMU0:
+ ----------------------------
+  Model: calibrated
+  Update rate: 400.0
+  Accelerometer:
+    Noise density: 0.002 
+    Noise density (discrete): 0.04 
+    Random walk: 0.0004
+  Gyroscope:
+    Noise density: 0.0002
+    Noise density (discrete): 0.004 
+    Random walk: 4e-06
+  T_ib (imu0 to imu0)
+    [[1. 0. 0. 0.]
+     [0. 1. 0. 0.]
+     [0. 0. 1. 0.]
+     [0. 0. 0. 1.]]
+  time offset with respect to IMU0: 0.0 [s]
+

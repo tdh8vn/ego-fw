@@ -1,0 +1,7 @@
+Phiên: /root/calib/stereo2/20261205_105638/
+Khung: 5997, STROBE: 6000 (bỏ 2 xung giả/nhiễu), chu kỳ 33322.0 µs
+Đồng hồ Pico→host: trôi -21.88 ppm (theo khung camera), -39.97 ppm (theo gói serial); độ trễ gói trung vị trên cận dưới 717 µs
+Ghép: 5997/5997 khung (100.00 %), v4l2_ts − mid = 13.37 ms, phần dư σ 2810 µs, max |11001| µs
+STROBE ghép liên tiếp: 5996/5996 cặp; nhảy cóc: 0
+Khung không ghép: 0 (t_mid ước lượng từ v4l2_ts)
+Phơi sáng: TB 2.25 ms

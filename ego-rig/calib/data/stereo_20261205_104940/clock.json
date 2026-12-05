@@ -1,0 +1,15 @@
+{
+  "host_us = a * pico_us + b": {
+    "a": 0.9999608243051111,
+    "b": -7154332.250219425
+  },
+  "drift_ppm": -39.17569488887107,
+  "v4l2_ts_us = a2 * strobe_mid_us + b2": {
+    "a2": 0.9999425591766073,
+    "b2": -7161392.880418269
+  },
+  "drift_ppm_from_frames": -57.44082339265155,
+  "usb_latency_floor_us_p50": 683.541297107935,
+  "v4l2_ts_minus_strobe_mid_us": -13920.864835202694,
+  "frame_period_us": 33322.0
+}

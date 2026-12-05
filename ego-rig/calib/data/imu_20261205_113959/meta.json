@@ -1,0 +1,46 @@
+{
+  "args": {
+    "video": "/dev/video2",
+    "pico": "/dev/pico",
+    "size": "1280x480",
+    "fps": 30,
+    "duration": 120.0,
+    "segment_s": 0
+  },
+  "status": "done",
+  "start_realtime": 1796441999.9580505,
+  "start_mono_us": 1034302169,
+  "session": "/root/calib/imu/20261205_113959",
+  "segment_index": 0,
+  "camera": {
+    "width": 1280,
+    "height": 480,
+    "pixfmt": "MJPG",
+    "fps": 30.0
+  },
+  "stop_mono_us": 1154857509,
+  "stop_reason": "duration",
+  "frames": 3591,
+  "v4l2_seq_gaps": 0,
+  "bad_jpeg": 0,
+  "first_frame_host_us": 1035235695,
+  "errors": {
+    "camera": null,
+    "pico": null
+  },
+  "pico_hello": {
+    "proto_ver": 1,
+    "sys_clk_hz": 200000000,
+    "board_id": "554837683287263a",
+    "fw_version": "fw_main 0.3.0"
+  },
+  "pico_overlap_s": 1.0,
+  "pico_decoded": {
+    "strobe": 3594,
+    "imu": 48133,
+    "status": 121,
+    "log": 2,
+    "crc_errors": 0,
+    "junk_bytes": 0
+  }
+}

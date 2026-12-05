@@ -1,0 +1,7 @@
+Phiên: C:/projects/ego-hardware/ego-rig/calib/cam2/data/stereo/20261205_105826
+Khung: 6020, STROBE: 6048 (bỏ 8 xung giả/nhiễu), chu kỳ 33325.0 µs
+Đồng hồ Pico→host: trôi -69.18 ppm (theo khung camera), -68.28 ppm (theo gói serial); độ trễ gói trung vị trên cận dưới 179 µs
+Ghép: 6019/6020 khung (99.98 %), v4l2_ts − mid = 6.11 ms (thô 6.11), phần dư σ 337 µs, max |3758| µs
+STROBE ghép liên tiếp: 6018/6018 cặp; nhảy cóc: 0
+Khung không ghép: 1 (t_mid ước lượng từ v4l2_ts)
+Phơi sáng: TB 3.91 ms
